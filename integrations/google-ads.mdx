@@ -1,11 +1,13 @@
 ---
 title: "Google Ads"
-description: "Reports, keyword research and previewed changes for Search campaigns."
+description: "Reports, keyword research and previewed changes for Search, Shopping and Demand Gen campaigns."
 ---
 
-AdLoop reads your Google Ads account (campaigns, ads, keywords, search terms, negatives, recommendations, Performance Max and audiences), runs Keyword Planner research, and changes things through the same preview → dry run → `confirm_and_apply` gate as every other write. New campaigns and responsive search ads are created **PAUSED**. AdLoop builds and edits **Search** campaigns; other campaign types can be analysed but not built.
+AdLoop reads your Google Ads account (campaigns, ads, keywords, search terms, negatives, recommendations, Performance Max and audiences), runs Keyword Planner research, and changes things through the same preview → dry run → `confirm_and_apply` gate as every other write. New campaigns and responsive search ads are created **PAUSED**. AdLoop builds **Search**, **Standard Shopping** and **Demand Gen** campaigns and edits the assets of Performance Max; video campaigns can be analysed but not built.
 
 Google Ads shares one Google connection with [Google Analytics](/integrations/google-analytics), Tag Manager, Search Console and Merchant Center.
+
+New to MCP, or comparing AdLoop with Google's own Google Ads MCP server? [Google Ads MCP, explained](https://getadloop.com/google-ads-mcp) covers both.
 
 ## Connect
 
