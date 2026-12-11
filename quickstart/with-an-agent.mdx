@@ -1,0 +1,62 @@
+---
+title: "Set up with an AI agent"
+description: "Let your AI agent connect AdLoop Cloud for you, and know which three clicks stay with you."
+---
+
+An AI agent can take you from nothing to a working AdLoop connection. It adds the server, opens the sign-in page, hands you the links, and checks that everything works. Three things stay with you, because they are decisions about your accounts: creating the AdLoop account, allowing access, and signing in to your ad platform.
+
+## The prompt
+
+Paste this into a coding agent such as Claude Code, Codex, Cursor or Gemini CLI:
+
+```text
+Set up AdLoop Cloud for me. It is an MCP server for Google Ads, Reddit Ads,
+Microsoft Advertising and Google Analytics. Read https://getadloop.com/llms.txt
+and follow the section "Setting a user up, step by step": add the server at
+https://mcp.getadloop.com/mcp to this app and start the sign-in.
+
+Tell me each time I have to do something myself (create the account, allow
+access, sign in to Google) and wait for me. When it is connected, run the
+health check, then show me how my campaigns did in the last 30 days.
+```
+
+In a chat app such as claude.ai or ChatGPT you add AdLoop yourself, because those apps do not let the assistant change its own connections: see [claude.ai](/connect/claude-ai) and [ChatGPT](/connect/chatgpt). From the sign-in page on, the steps are the same.
+
+## What happens
+
+<Steps>
+  <Step title="The agent adds the server">
+    For example `claude mcp add --transport http adloop https://mcp.getadloop.com/mcp`. The app opens AdLoop's sign-in page in your browser.
+  </Step>
+  <Step title="You create the account and allow access">
+    On the sign-in page choose **Start free**, confirm your email address, and click **Allow access** on the page you return to. No ad platform has to be connected yet.
+  </Step>
+  <Step title="The agent hands you the setup link">
+    Its first request is answered with a link to the setup wizard. You sign in to Google, Reddit or Microsoft there and pick the accounts the agent may see.
+  </Step>
+  <Step title="The agent checks and starts working">
+    It runs the health check and your first report. Nothing has to be reconnected.
+  </Step>
+</Steps>
+
+## What an agent can and cannot do
+
+| | Agent | You |
+|---|---|---|
+| Add the server to the app | yes | |
+| Create the AdLoop account, accept the terms | | yes |
+| Allow the app to use your workspace | | yes |
+| Sign in to Google, Reddit or Microsoft | | yes |
+| Read campaigns, analytics and tracking | yes | |
+| Prepare changes as a preview | yes | |
+| Approve a change | | yes |
+
+Every change to an ad account is prepared as a preview and applied only after you approve it. See the [safety model](/concepts/safety-model).
+
+## For agent builders
+
+- Summary for agents: [getadloop.com/llms.txt](https://getadloop.com/llms.txt)
+- Server card: `https://mcp.getadloop.com/mcp/server-card`
+- An unauthenticated request to the server answers `401` with the OAuth metadata address in `WWW-Authenticate` and a `signup_url` in the body.
+- A workspace without a connected ad platform answers every tool call with the setup link and the reason, as a tool result the model can read. Retrying does not help until the user has finished setup; after that the same call works without a new sign-in.
+- Headless agents that cannot open a browser use an [API key](/cloud/api-keys), which the user creates in the dashboard.

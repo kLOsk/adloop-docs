@@ -7,6 +7,34 @@ AdLoop Cloud hosts everything for you: Google API access, OAuth, credential encr
 
 New to MCP, or comparing AdLoop with Google's own Google Ads MCP server? [Google Ads MCP, explained](https://getadloop.com/google-ads-mcp) covers both.
 
+There are two ways to start. Both end in the same place.
+
+## Start in your AI app
+
+The shortest way, and the one to use when an AI agent sets AdLoop up for you: you need no account beforehand.
+
+<Steps>
+  <Step title="Add AdLoop to your AI app">
+    Follow the guide for your tool: [claude.ai](/connect/claude-ai), [ChatGPT](/connect/chatgpt), [Claude Code](/connect/claude-code), [Cursor](/connect/cursor), or [any other client](/connect/overview). The app opens AdLoop's sign-in page.
+  </Step>
+  <Step title="Create your account on the sign-in page">
+    Choose **Start free**, fill in name, email address and password, and confirm your email address through the link in the mail. You come back to the approval step by itself. The free plan covers one Ads account and one GA4 property and needs no credit card.
+  </Step>
+  <Step title="Allow access">
+    Click **Allow access**. Your AI app is now connected. The sign-in stays open for 30 minutes; if it runs out, start the connection in your app once more, which is then a single click.
+  </Step>
+  <Step title="Connect your ad platforms">
+    Ask your AI anything about your campaigns. As long as no platform is connected, it answers with a link to the setup wizard. There you sign in to Google, Reddit or Microsoft and pick which accounts your AI may see. This takes about two minutes, and nothing has to be reconnected afterwards.
+  </Step>
+  <Step title="Ask something real">
+    Try: *"How did my campaigns perform in the last 30 days, and where am I wasting spend?"*
+  </Step>
+</Steps>
+
+An agent that sets this up for you finds the same steps in machine-readable form at [getadloop.com/llms.txt](https://getadloop.com/llms.txt). See [Set up with an AI agent](/quickstart/with-an-agent).
+
+## Start in the dashboard
+
 <Steps>
   <Step title="Create your account">
     Register at [getadloop.com](https://getadloop.com/register). The free plan covers one Ads account and one GA4 property and needs no credit card. [Pricing](https://getadloop.com/pricing) if you need more, and [plans and limits](/cloud/plans-and-limits) for what each plan includes.
@@ -20,17 +48,20 @@ New to MCP, or comparing AdLoop with Google's own Google Ads MCP server? [Google
     AdLoop Cloud is verified by Google, so you see Google's normal consent dialog with no warning screen. You pick there which services to grant, AdLoop never sees your password, and you can revoke access in your Google account at any time.
     </Note>
   </Step>
-  <Step title="Create an API key">
-    The wizard creates your personal key automatically. It's shown once and stored encrypted; you can reveal, restrict, or revoke keys later under **Settings → API keys**. Optional restrictions: [read-only](/concepts/safety-model#read-only-keys) and [toolsets](/concepts/toolsets).
-  </Step>
   <Step title="Connect your AI">
-    Follow the guide for your tool: [claude.ai](/connect/claude-ai), [ChatGPT](/connect/chatgpt), [Claude Code](/connect/claude-code), [Cursor](/connect/cursor), or [any other client](/connect/overview): Codex, VS Code, Gemini, Mistral Vibe, Perplexity, Zed and more. The dashboard's **Connect AI** page walks you through each of these, with your key already filled in.
+    Follow the guide for your tool: [claude.ai](/connect/claude-ai), [ChatGPT](/connect/chatgpt), [Claude Code](/connect/claude-code), [Cursor](/connect/cursor), or [any other client](/connect/overview): Codex, VS Code, Gemini, Mistral Vibe, Perplexity, Zed and more. Most apps sign in with your AdLoop account and need nothing copied. The dashboard's **Connect AI** page walks you through each of them.
   </Step>
   <Step title="Ask something real">
     Try: *"How did my campaigns perform in the last 30 days, and where am I wasting spend?"*
   </Step>
 </Steps>
 
-## The order matters
+## Do I need an API key?
 
-Connecting an ad platform (Google, Reddit or Microsoft) comes before API keys, and API keys before connecting your AI. A key created before any account is selected would only ever return setup errors, so the dashboard enforces the sequence.
+Usually not. Claude, ChatGPT, Claude Code, Cursor, Codex and most other apps sign in with your AdLoop account. An API key is for the cases a sign-in page cannot cover:
+
+- scripts, automations and apps that cannot open a sign-in page,
+- agencies that give an employee or a tool access to single clients only,
+- access that should be [read-only](/concepts/safety-model#read-only-keys) or limited to chosen [toolsets](/concepts/toolsets).
+
+The onboarding wizard creates a personal key for you unless your AI app is already connected by sign-in. Keys are shown once and stored encrypted; you create, restrict and revoke them under **Settings → API keys**, which needs a connected ad platform first.

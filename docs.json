@@ -19,6 +19,7 @@
         "pages": [
           "index",
           "quickstart/cloud",
+          "quickstart/with-an-agent",
           "quickstart/self-hosted"
         ]
       },
