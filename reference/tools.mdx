@@ -72,8 +72,8 @@ Google Ads reads, writes, and planning.
 | `draft_structured_snippets` | Write | Draft structured snippet assets for an ad group, a campaign or the account — returns a PREVIEW. |
 | `draft_update_conversion_action` | Write | Draft a partial UPDATE of an existing ConversionAction — returns PREVIEW. |
 | `draft_update_custom_conversion_goal` | Write | Rename and/or re-scope an existing custom conversion goal — PREVIEW. |
-| `draft_upload_call_conversions` | Write | Draft an offline CALL-conversion upload from a CSV — returns a PREVIEW. |
-| `draft_upload_enhanced_conversions_for_leads` | Write | Draft an Enhanced Conversions for LEADS upload from a CSV — PREVIEW. |
+| `draft_upload_call_conversions` | Destructive | Draft an offline CALL-conversion upload from a CSV — returns a PREVIEW. |
+| `draft_upload_enhanced_conversions_for_leads` | Destructive | Draft an Enhanced Conversions for LEADS upload from a CSV — PREVIEW. |
 | `enable_entity` | Write | Draft enabling a paused campaign, ad group, ad, or keyword — returns a PREVIEW. |
 | `estimate_budget` | Read | Forecast clicks, cost, and conversions for a set of keywords. |
 | `get_ad_performance` | Read | Get ad-level performance data including headlines, descriptions, and metrics. |
@@ -91,6 +91,7 @@ Google Ads reads, writes, and planning.
 | `get_custom_conversion_goals` | Read | Read the custom conversion goals and the campaign goal configuration. |
 | `get_demographic_targeting` | Read | List demographic targeting criteria (age, gender, parental status, income). |
 | `get_detailed_asset_performance` | Read | Get top-performing asset combinations for Performance Max campaigns. |
+| `get_gaql_reference` | Read | Return a quick reference for GAQL, the Google Ads Query Language. |
 | `get_keyword_performance` | Read | Get keyword metrics including quality scores and competitive data. |
 | `get_negative_keyword_list_campaigns` | Read | List which campaigns a shared negative keyword list is attached to. |
 | `get_negative_keyword_list_keywords` | Read | List the keywords inside a shared negative keyword list. |
