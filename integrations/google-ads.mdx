@@ -3,7 +3,7 @@ title: "Google Ads"
 description: "Reports, keyword research and previewed changes for Search, Shopping and Demand Gen campaigns."
 ---
 
-AdLoop reads your Google Ads account (campaigns, ads, keywords, search terms, negatives, recommendations, Performance Max and audiences), runs Keyword Planner research, and changes things through the same preview → dry run → `confirm_and_apply` gate as every other write. New campaigns and responsive search ads are created **PAUSED**. AdLoop builds **Search**, **Standard Shopping** and **Demand Gen** campaigns and edits the assets of Performance Max; video campaigns can be analysed but not built.
+AdLoop reads your Google Ads account (campaigns, ads, keywords, search terms, negatives, recommendations, Performance Max and audiences), runs Keyword Planner research, and changes things through the same preview → dry run → `confirm_and_apply` gate as every other write. New campaigns and responsive search ads are created **PAUSED**. AdLoop builds **Search**, **Standard Shopping**, **Demand Gen** and **Performance Max** campaigns; video campaigns can be analysed but not built.
 
 Google Ads shares one Google connection with [Google Analytics](/integrations/google-analytics), Tag Manager, Search Console and Merchant Center.
 
@@ -31,7 +31,7 @@ New to MCP, or comparing AdLoop with Google's own Google Ads MCP server? [Google
 - **Money is in account currency.** The read tools compute `metrics.cost`, `metrics.cpa` and average CPC for you. Only `run_gaql` returns Google's raw `cost_micros` (divide by 1,000,000).
 - **Compact mode for audits.** `get_campaign_performance`, `get_keyword_performance`, `get_search_terms` and `get_ad_performance` accept `compact=true`: account totals, the top ten rows and ready-made offender lists (zero-conversion spenders, low quality scores, wasteful search terms, thin ads) instead of every row.
 - **Keyword Planner needs your market.** `discover_keywords` and `estimate_budget` default to Germany and English; pass the `geo_target_id` and `language_id` you actually target.
-- **Performance Max: edit, don't build.** `get_pmax_performance` reports asset groups with their Ad Strength and a network breakdown; most PMax traffic lands in Google's catch-all `MIXED` network, so an exact Search vs YouTube vs Display split is not available. Existing asset groups can be edited (assets, signals, product exclusions, status); new PMax campaigns are still built in Google Ads.
+- **Performance Max: Google's automation stays off unless you ask.** `draft_pmax_campaign` builds a campaign with one asset group and leaves final URL expansion and text customization off, so the ads use your landing page and your text. `get_pmax_performance` reports asset groups with their Ad Strength and a network breakdown; most PMax traffic lands in Google's catch-all `MIXED` network, so an exact Search vs YouTube vs Display split is not available. Existing asset groups can be edited (assets, signals, product exclusions, status).
 - **Recommendations are read, not applied.** `get_recommendations` returns Google's suggestions with estimated impact and flags budget raises that mainly benefit Google; acting on one means drafting the change yourself.
 - **Ads clicks above GA4 sessions** are normal in the EU. See [Consent and data gaps](/concepts/consent-and-data).
 
@@ -67,7 +67,7 @@ Writes (all previewed):
 - **Asset scope and edits:** callouts and structured snippets go where the id points: an ad group (`ad_group_id`), a campaign (`campaign_id`), or the whole account with `scope="account"`, which reaches every campaign without assets of its own. Sitelinks and business logos (`draft_image_assets` with `field_types=["BUSINESS_LOGO"]`) go to a campaign or, with `scope="account"`, to the account. `draft_business_name_asset` sets the business name for a campaign or the account, and `link_asset_to_customer` links existing assets account-wide. `update_callout`, `update_sitelink` and `update_structured_snippet` change an asset in place, so it keeps its ID and history and changes everywhere it is linked. The apply checks the asset first and stops if someone edited it in Google Ads after the preview.
 - **Calls, schedules, promotions and prices:** `draft_call_asset` shows a phone number with the ads; the number needs its `country_code` and is checked against it. `add_ad_schedule` adds schedule windows to a campaign, in the account time zone. A campaign without a schedule serves at all hours, so its first windows switch off every other hour; that preview needs a double confirmation. `draft_promotion` and `draft_price_asset` take amounts in the account currency, which the preview names, and need a `language_code`; a promotion can also be limited to certain hours with `ad_schedule`. `update_call_asset` and `update_promotion` edit in place and keep every field you don't pass.
 - **Conversion actions:** `draft_create_conversion_action`, `draft_update_conversion_action`, `draft_remove_conversion_action`.
-- **Performance Max:** `draft_asset_group_assets` (add and remove text, image and YouTube assets in one change), `get_asset_group_signals` and `draft_asset_group_signals` (search themes, audience signal), `draft_pmax_product_exclusions` (exclude products by item id, brand or custom label).
+- **Performance Max:** `draft_pmax_campaign` (budget, campaign, one asset group and its assets in one request, created paused), `draft_asset_group_assets` (add and remove text, image and YouTube assets in one change), `get_asset_group_signals` and `draft_asset_group_signals` (search themes, audience signal), `draft_pmax_product_exclusions` (exclude products by item id, brand or custom label).
 - **Demand Gen:** `draft_campaign` with `channel_type="DEMAND_GEN"`, `draft_library_image_assets`, `draft_demand_gen_ad`, `draft_custom_segment`, `draft_lookalike_list`, `draft_demand_gen_audience`. See [Demand Gen](#demand-gen).
 - **Status:** `pause_entity`, `enable_entity`, `remove_entity` (campaigns, ad groups, ads, keywords, PMax asset groups).
 
@@ -87,6 +87,17 @@ The full list with parameters is in the [tool reference](/reference/tools#google
 ## Shopping and Performance Max
 
 **Standard Shopping.** `draft_shopping_campaign` builds a campaign that advertises a Merchant Center feed: budget, campaign (paused), a product ad group with its Shopping ad and one "All products" group, in one request that the dry run has Google validate. The Merchant Center account has to be linked to the Ads account; the draft checks it. Shopping takes no keywords and no language targeting (the feed's language applies). Bidding is manual CPC, Maximize clicks or target ROAS, and `product_bid` is always needed because Google sets it on the product group. Check `get_merchant_feed_health` before enabling: disapproved products do not serve.
+
+**Creating Performance Max.** `draft_pmax_campaign` builds budget, campaign (paused), one asset group and its assets in one request that the dry run has Google validate.
+
+- **Text:** 3 to 15 headlines (30 characters), 1 to 5 long headlines (90), 2 to 5 descriptions (90, one of at most 60) and a business name (25).
+- **Images:** by asset ID from the asset library: at least one landscape image (1.91:1), one square image and one square logo; portrait images and landscape logos are optional. The draft checks each image's ratio and size for its slot. Get images into the library with [`upload_images`](#uploading-images) and `draft_library_image_assets`. YouTube videos are optional.
+- **Bidding:** Maximize conversions or Maximize conversion value, each with an optional target (`target_cpa`, `target_roas`). Performance Max takes no other bidding, no shared budget and no portfolio strategy, and it needs working conversion tracking to learn from.
+- **Targeting:** locations are required; languages, search themes (up to 25) and start and end dates are optional. Add an audience signal afterwards with `draft_asset_group_signals`.
+- **Google's automation:** final URL expansion (Google sends people to other pages of the site) and text customization (Google writes headlines and descriptions of its own) are on by default in Google Ads. Here they are off unless you set `final_url_expansion` or `text_customization`.
+- **Shops:** with `merchant_id` of a linked Merchant Center account the campaign advertises the product feed, and may run on the feed alone without text or images of its own.
+
+Performance Max serves on Search, Shopping, YouTube, Display, Discover, Gmail and Maps and cannot be limited to some of them.
 
 **Editing Performance Max.**
 
@@ -130,7 +141,7 @@ The draft refuses what Google doesn't allow: custom segments on Search, combined
 
 ## Not covered yet
 
-Bid adjustments, building new Performance Max campaigns, splitting Shopping product groups by brand or label, video campaigns and Demand Gen video ads, experiments, and applying Google's recommendations. Use the Google Ads interface for these; AdLoop can still report on the campaigns.
+Bid adjustments on ad groups and demographics, a second asset group for an existing Performance Max campaign, splitting Shopping product groups by brand or label, video campaigns and Demand Gen video ads, experiments, and applying Google's recommendations. Use the Google Ads interface for these; AdLoop can still report on the campaigns.
 
 ## Operations and limits
 
