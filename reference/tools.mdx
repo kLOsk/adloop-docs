@@ -44,6 +44,7 @@ Google Ads reads, writes, and planning.
 | `draft_asset_group_signals` | Write | Draft adding search themes or an audience signal to a Performance Max asset group, or removing signals — PREVIEW. |
 | `draft_assign_custom_conversion_goal` | Write | Point a campaign at a custom conversion goal — returns a PREVIEW. |
 | `draft_audience_attachment` | Write | Draft attaching audiences to a campaign or ad group as observation, targeting or exclusion: returns a PREVIEW. |
+| `draft_bid_adjustments` | Write | Draft bid adjustments for a campaign's devices, locations or ad schedule windows — returns a PREVIEW. |
 | `draft_business_name_asset` | Write | Draft a business name asset for a campaign or the account — returns a PREVIEW. |
 | `draft_call_asset` | Write | Draft a call asset (a phone number shown with the ads) — returns a PREVIEW. |
 | `draft_callouts` | Write | Draft callout assets for an ad group, a campaign or the account — returns a PREVIEW. |
@@ -58,6 +59,8 @@ Google Ads reads, writes, and planning.
 | `draft_dismiss_recommendations` | Write | Dismiss Google Ads recommendations — returns a PREVIEW. |
 | `draft_image_assets` | Write | Draft image assets from local files, public image URLs or uploads — returns a PREVIEW. |
 | `draft_keywords` | Write | Draft keyword additions — returns a PREVIEW, does NOT add keywords. |
+| `draft_label` | Destructive | Draft creating, changing or removing a Google Ads label — returns a PREVIEW. |
+| `draft_label_assignment` | Write | Draft putting a label on campaigns, ad groups, ads or keywords, or taking it off — returns a PREVIEW. |
 | `draft_library_image_assets` | Write | Draft uploading images and logos to the asset library, linked to nothing — returns a PREVIEW. |
 | `draft_lookalike_list` | Write | Draft a lookalike segment built from seed user lists — returns a PREVIEW. |
 | `draft_pmax_product_exclusions` | Write | Draft which products a retail Performance Max asset group excludes — returns a PREVIEW. |
@@ -82,6 +85,7 @@ Google Ads reads, writes, and planning.
 | `get_audience_lists` | Read | The account's own audiences: remarketing and customer lists, custom segments, combined segments. |
 | `get_audience_performance` | Read | Get audience segment performance metrics. |
 | `get_audience_targeting` | Read | Audiences attached to one campaign or ad group, its exclusions, and the audience mode. |
+| `get_bid_adjustments` | Read | A campaign's bid adjustments for devices, locations and ad schedule windows. |
 | `get_brand_list_brands` | Read | List the brands inside a brand list. |
 | `get_brand_list_campaigns` | Read | List which campaigns a brand list is attached to. |
 | `get_brand_lists` | Read | List all brand lists (SharedSets of type BRANDS) in the account. |
@@ -92,7 +96,9 @@ Google Ads reads, writes, and planning.
 | `get_demographic_targeting` | Read | List demographic targeting criteria (age, gender, parental status, income). |
 | `get_detailed_asset_performance` | Read | Get top-performing asset combinations for Performance Max campaigns. |
 | `get_gaql_reference` | Read | Return a quick reference for GAQL, the Google Ads Query Language. |
+| `get_keyword_bids` | Read | The keywords of one ad group or campaign with their maximum CPC bids. |
 | `get_keyword_performance` | Read | Get keyword metrics including quality scores and competitive data. |
+| `get_labels` | Read | The account's labels and how many campaigns, ad groups, ads and keywords each is on. |
 | `get_negative_keyword_list_campaigns` | Read | List which campaigns a shared negative keyword list is attached to. |
 | `get_negative_keyword_list_keywords` | Read | List the keywords inside a shared negative keyword list. |
 | `get_negative_keyword_lists` | Read | List all shared negative keyword lists (SharedSets) in the account. |
@@ -117,6 +123,7 @@ Google Ads reads, writes, and planning.
 | `update_call_asset` | Write | Draft changing a call asset in place — returns a PREVIEW. |
 | `update_callout` | Write | Draft changing a callout asset in place — returns a PREVIEW. |
 | `update_campaign` | Write | Draft an update to an existing campaign — returns a PREVIEW, does NOT apply. |
+| `update_keyword_bids` | Write | Draft new maximum CPC bids for keywords — returns a PREVIEW. |
 | `update_promotion` | Write | Draft changing a promotion asset in place — returns a PREVIEW. |
 | `update_responsive_search_ad` | Write | Update mutable fields on an existing RSA in place — returns a PREVIEW. |
 | `update_sitelink` | Write | Draft changing a sitelink asset in place — returns a PREVIEW. |
