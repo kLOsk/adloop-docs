@@ -24,6 +24,7 @@ LABELS = {
     "merchant": "Merchant Center",
     "reddit": "Reddit Ads",
     "microsoft_ads": "Microsoft Advertising",
+    "linkedin_ads": "LinkedIn Ads",
 }
 
 # Toolsets that only one edition offers, said under their heading.

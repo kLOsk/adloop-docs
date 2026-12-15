@@ -1,0 +1,65 @@
+---
+title: "LinkedIn Ads"
+description: "Read LinkedIn campaigns, ads and results in your AI assistant: spend, clicks, conversions, leads and cost per lead."
+---
+
+AdLoop reads LinkedIn Ads next to Google Ads, Reddit Ads and Microsoft Advertising: ad accounts, campaign groups, campaigns, ads with their copy, and performance per account, campaign group, campaign or ad. LinkedIn is **read-only** for now: your AI analyzes, and changes stay in LinkedIn Campaign Manager.
+
+LinkedIn is a separate connection: its own sign-in, its own ad account selection. Use it next to the other platforms or on its own.
+
+## Connect
+
+<Tabs>
+  <Tab title="AdLoop Cloud">
+    LinkedIn Ads is coming to AdLoop Cloud: the connection under **Settings → LinkedIn Ads** is in its last tests. Until then, LinkedIn works with the self-hosted server.
+  </Tab>
+  <Tab title="Self-hosted">
+    You need a LinkedIn developer app with the Advertising API and a one-time sign-in:
+
+    1. **Developer app:** create an app at [linkedin.com/developers](https://www.linkedin.com/developers/apps), verify it with your company page, and request the **Advertising API** product under **Products**. LinkedIn reviews the request.
+    2. **Redirect URL:** in the app's **Auth** tab, add `http://localhost:8765/callback` as an authorized redirect URL. LinkedIn matches the port exactly; to use another one, set `redirect_port` below and add that URL instead.
+    3. Put the app's credentials in `~/.adloop/config.yaml`:
+
+       ```yaml
+       linkedin_ads:
+         client_id: "..."
+         client_secret: "..."
+         ad_account_id: ""   # optional default, see step 5
+       ```
+
+    4. Run `adloop linkedin-login` once. The browser opens; sign in as the member who has a role on the ad accounts. The tokens are stored at `~/.adloop/linkedin_token.json`. A sign-in lasts at most a year; then run the command again.
+    5. `list_linkedin_ad_accounts` shows your ad accounts; set `ad_account_id` in the config as the default, or pass it per call.
+  </Tab>
+</Tabs>
+
+AdLoop asks LinkedIn for three permissions: reading your ad accounts, reading their reporting, and managing them (requested now so the later write tools need no new sign-in). It asks for nothing about your profile, your posts or your company page.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `list_linkedin_ad_accounts` | Ad accounts the signed-in member has a role on, with currency, status, test flag and role |
+| `get_linkedin_campaign_groups` | Groups with objective, budget, schedule and serving status |
+| `get_linkedin_campaigns` | Type, objective, cost type, daily and total budget, bid, schedule, LinkedIn Audience Network, audience expansion and serving status; targeting on request |
+| `get_linkedin_creatives` | Ads with review status, serving holds and the post they promote; headline, text and landing page on request |
+| `get_linkedin_performance` | Spend, impressions, clicks, CTR, CPC, CPM, website conversions, CPA, lead form leads, cost per lead, video views and engagements per account, campaign group, campaign or ad, optionally per day, with a `compact` mode for audits |
+
+The full list with parameters is in the [tool reference](/reference/tools#linkedin-ads-linkedin_ads); the toolset slug is `linkedin_ads`.
+
+## Reading LinkedIn's numbers
+
+- **Two statuses.** `status` is what the advertiser set; `serving_statuses` says whether LinkedIn can deliver (`RUNNABLE`) or why not, for example a billing hold or a stopped campaign group. An active campaign without `RUNNABLE` does not serve.
+- **Conversions and leads.** Conversions are website conversions LinkedIn attributes through the Insight Tag or the Conversions API; leads are lead form submissions. When an account spends and reports neither, the tracking or the lead forms are missing, and the insights say so.
+- **Days are UTC.** Performance data is near real time; the last day can still change.
+- **Compare on cost per result.** LinkedIn clicks cost several euros by design. Compare LinkedIn with other platforms on cost per lead or per conversion, not on CPC or CTR.
+- **Reach outside LinkedIn.** `linkedin_audience_network` means a campaign also serves in partner apps and sites; `audience_expansion` reaches people similar to the targeting.
+
+LinkedIn limits calls per app and per member per day (reset at midnight UTC). A `LINKEDIN_ADS_RATE_LIMITED` error means stop and try later.
+
+## Operations and limits
+
+On AdLoop Cloud, LinkedIn Ads calls count toward the same operations limits as the other ad platforms (all ad platforms together); Analytics, Tag Manager, Search Console and Merchant Center stay unmetered.
+
+## What AdLoop stores
+
+On AdLoop Cloud: an encrypted refresh token and its expiry date, the LinkedIn member id, the granted permissions, and the selected ad account with its name and currency. Campaign and performance data pass through to your AI and are not stored. Disconnecting deletes all of it within ten days. See the [privacy policy](https://getadloop.com/privacy) for the full description.
