@@ -46,10 +46,12 @@ AdLoop asks LinkedIn for three permissions: reading your ad accounts, reading th
 | `get_linkedin_campaign_groups` | Groups with objective, budget, schedule and serving status |
 | `get_linkedin_campaigns` | Type, objective, cost type, daily and total budget, bid, schedule, LinkedIn Audience Network, audience expansion and serving status; targeting on request |
 | `get_linkedin_creatives` | Ads with review status, serving holds and the post they promote; headline, text and landing page on request |
-| `get_linkedin_performance` | Spend, impressions, clicks, CTR, CPC, CPM, website conversions, CPA, lead form leads, cost per lead, video views and engagements per account, campaign group, campaign or ad, optionally per day, with a `compact` mode for audits |
-| `get_linkedin_demographics` | Who saw the ads: impressions, share, clicks and spend by job function, seniority, industry, company size, company, job title, country or region, with names |
+| `get_linkedin_performance` | Spend, impressions, reach, frequency, clicks, CTR, CPC, CPM, website conversions, CPA, lead form leads, cost per lead, dwell time, and video, lead form and message ad figures per account, campaign group, campaign or ad; by day, device, placement (LinkedIn or the Audience Network) or carousel card; with a `compact` mode for audits |
+| `get_linkedin_demographics` | Who saw the ads: impressions, share, clicks and spend by job function, seniority, industry, company size, company, job title, country, region or county, with names |
 | `get_linkedin_targeting` | Who each campaign targets, as one sentence with names: locations, job functions, seniorities, titles, skills, industries, company sizes, companies, matched audiences and exclusions |
 | `get_linkedin_conversion_setup` | Conversion tracking audit: the Insight Tag and the sites it was last seen on, every conversion with its rule, attribution windows, last event and campaigns, and spending campaigns without a conversion |
+| `search_linkedin_targeting` | Find targeting values by name for a facet: places, job titles, skills, companies, industries, functions, seniorities, company sizes, languages |
+| `estimate_linkedin_audience` | Audience size, LinkedIn's suggested CPM and CPC bids with bid and budget limits, the account's recent CPM and CPC, and impressions and clicks per day for a budget, for Sponsored Content, text ads or message ads (priced per send); for new targeting or a what-if on a running campaign. Creates nothing |
 
 The full list with parameters is in the [tool reference](/reference/tools#linkedin-ads-linkedin_ads); the toolset slug is `linkedin_ads`.
 
@@ -58,6 +60,8 @@ The full list with parameters is in the [tool reference](/reference/tools#linked
 - **Two statuses.** `status` is what the advertiser set; `serving_statuses` says whether LinkedIn can deliver (`RUNNABLE`) or why not, for example a billing hold or a stopped campaign group. An active campaign without `RUNNABLE` does not serve.
 - **Conversions and leads.** Conversions are website conversions LinkedIn attributes through the Insight Tag or the Conversions API; leads are lead form submissions. When an account spends and reports neither, `get_linkedin_conversion_setup` shows whether the Insight Tag reaches LinkedIn and whether each conversion is attached to the campaigns; a conversion only counts for the campaigns it is attached to.
 - **Demographics are approximate.** LinkedIn leaves out values with fewer than three events and attributes spend and clicks to demographics only in part, so judge an audience on impressions and their share. Demographics arrive 24 to 48 hours late.
+- **Reach and frequency** exist only for windows of up to 92 days, and not per device, placement or card. Total reach counts each member once, so it is not the sum of the rows.
+- **Bid guidance is in USD.** LinkedIn returns its suggested bids and budget limits in US dollars whatever the account's currency; AdLoop labels them and does not convert them. The budget plan uses the account's own recent CPM and CPC when it has any.
 - **Days are UTC.** Performance data is near real time; the last day can still change.
 - **Compare on cost per result.** LinkedIn clicks cost several euros by design. Compare LinkedIn with other platforms on cost per lead or per conversion, not on CPC or CTR.
 - **Reach outside LinkedIn.** `linkedin_audience_network` means a campaign also serves in partner apps and sites; `audience_expansion` reaches people similar to the targeting.
