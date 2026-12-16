@@ -35,6 +35,18 @@ From Pro, a profile can also send alerts. They are checked every morning and arr
 
 Conversions and key events keep arriving for a day or more, so those alerts look at the day before yesterday. Each alert needs a normal level large enough that one quiet day is not news, and an alert that keeps firing is sent once, not every day. A lost Google or Reddit connection gets its own email right away.
 
+### Your own targets
+
+Next to the fixed alerts, each profile can have targets of its own for Google Ads. Set them under **Settings → Reports**, below the alert switch; an empty field switches a target off.
+
+| Target | When it fires |
+|---|---|
+| Maximum per conversion | The cost per conversion of the 7 days up to the day before yesterday is above it. A week with few conversions only counts once it cost at least three conversions at your target, so one expensive conversion in a quiet week is no alert. |
+| Minimum ROAS (in %) | Conversion value divided by cost over the 7 days up to the day before yesterday is below it, once the week has at least three conversions. |
+| Maximum per day | Yesterday's cost is above it. The alert names the campaign that spent most. |
+
+Amounts are in the ad account's currency. Like every alert, a missed target is reported once and again only after it has recovered.
+
 ## Agencies
 
 On the agency plan every client profile has its own report and alerts, and:
