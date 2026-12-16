@@ -1,0 +1,41 @@
+---
+title: "Check and fix conversion tracking"
+description: "Make sure your website sends its conversions to GA4 and that Google Ads receives and bids on them."
+---
+
+Conversion tracking has three links: the website sends events to GA4, GA4 marks them as key events, and Google Ads imports them and bids on them. The AI checks each link and sets up the missing ones in one approved change.
+
+**Ask, for example:** *"Is my conversion tracking set up correctly?"* or *"Track sign-ups in Google Ads."*
+
+## What the AI does
+
+<Steps>
+  <Step title="Compare the code with GA4">
+    If your website's code is open in the AI app (Claude Code, Cursor and similar), the AI collects the events it sends, and `validate_tracking` compares them with what GA4 receives: matched, missing and unexpected events. With Tag Manager, `audit_event_coverage` compares code, live tags and GA4 in one table.
+  </Step>
+  <Step title="Audit the GA4 property">
+    `audit_ga4_property` checks data retention, the link to Google Ads, data streams that stopped sending and key events that never fire.
+  </Step>
+  <Step title="Check what reaches Google Ads">
+    `check_key_event_imports` shows which key events Google Ads imports, which are imported but receive nothing, and which only count as secondary and don't drive bidding.
+  </Step>
+  <Step title="Set up what's missing">
+    `draft_conversion_tracking_setup` plans only the missing steps, in one preview: link GA4 and Google Ads, mark key events, turn on auto-tagging, import the conversion actions, make them primary and use them for bidding, and optionally keep data longer.
+  </Step>
+  <Step title="Add events the site doesn't send yet">
+    `generate_tracking_code` writes the snippet for the event. After you deploy it, `run_realtime_report` confirms that GA4 receives it.
+  </Step>
+</Steps>
+
+## What to keep in mind
+
+- **Permissions:** linking needs Editor access to the GA4 property and admin access to the Google Ads account.
+- **Some steps finish later.** Google Ads creates the conversion action for a new key event by itself, not instantly. The preview says which steps have to wait; run the setup again a day later to import them.
+- **Personalized advertising stays off** in a new link unless you ask for it.
+- **Key events count from now on.** Marking an event as a key event doesn't change past data.
+
+## Related
+
+- [Google Analytics integration](/integrations/google-analytics)
+- [Tracking audit](/integrations/tracking-audit)
+- Self-hosted Claude Code: the `/adloop-diagnose-tracking` [slash command](/connect/skills-and-plugins#slash-commands-claude-code-self-hosted).

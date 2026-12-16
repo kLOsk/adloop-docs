@@ -1,0 +1,35 @@
+---
+title: "Read-only access"
+description: "Give analysts, clients and reporting agents access that can look at everything and change nothing."
+---
+
+Not everyone who works with your ad accounts should be able to change them: an analyst who builds reports, a client who wants to ask their own questions, an automated agent that writes a weekly summary. AdLoop has three ways to make access read-only. The strongest is set at the server or at Google, so it holds whatever the AI or the person in front of it tries.
+
+## AdLoop Cloud: a read-only API key
+
+Create a key under **Settings → API keys** and tick **Read-only**. The server then refuses every write tool for that key: no drafts, no changes, nothing to approve. Reports, audits and the cross-checks between Google Ads and GA4 work as usual.
+
+You can combine it with the other key restrictions:
+
+- **Toolsets**: only the tool groups the person needs, for example Google Ads reports and Google Analytics. See [Toolsets](/concepts/toolsets).
+- **Clients** (agency plan): only the clients you choose. A client of yours can get a key that sees their own account and nothing else. See [Clients](/cloud/clients).
+
+A read-only, Google-Analytics-only key limited to one client is a complete reporting handout. Paste the key into the person's AI app as described in their [connection guide](/connect/overview); apps that sign in with OAuth instead of a key get full access to the workspace, so use a key for read-only access.
+
+Revoke the key under **Settings → API keys** when the work is done. It stops working on its next call.
+
+## Google's own access levels
+
+The account you connect decides what AdLoop can do at all. If the Google account you sign in with has **Read only** access in Google Ads, or the **Viewer** role in Google Analytics, Google itself refuses every change, whichever tool or app asks. Google's OAuth permissions have no read-only option for Google Ads, so this access level is the way to limit it at the source.
+
+This works for both editions and is the right choice when a whole workspace, not just one key, should never change anything.
+
+## Self-hosted
+
+- **Dry runs only.** A new setup has `require_dry_run: true` in `~/.adloop/config.yaml`: every apply becomes a dry run, so the AI can prepare and test changes but never make them. Leave it on for read-only use.
+- **Fewer tools.** Set `ADLOOP_TOOLSETS` in your MCP client's configuration, for example `ads:read,gsc,merchant`, so write tools don't even reach the AI. Note that the `ga4` toolset includes GA4 changes; for strictly read-only GA4 access, use the Viewer role above.
+- **Google access levels** as above, for the Google account you set up AdLoop with.
+
+## Sharing results without AI access
+
+If someone only needs the numbers, they may not need AI access at all. The [weekly report](/cloud/reports-and-alerts) can go to up to five addresses per profile on the agency plan (three on Pro), and a share link shows a profile's latest report for 30 days without a login.

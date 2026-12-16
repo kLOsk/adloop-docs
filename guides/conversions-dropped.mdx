@@ -1,0 +1,38 @@
+---
+title: "Conversions dropped"
+description: "Find out whether conversions really fell, or whether tracking, consent or a change explains it."
+---
+
+A drop in conversions has a handful of usual causes: tracking broke, a change in the account, ads that stopped serving, different searches, or a landing page that stopped working. The AI checks them in that order.
+
+**Ask, for example:** *"Our conversions halved last week. Why?"*
+
+## What the AI does
+
+<Steps>
+  <Step title="Compare Google Ads with GA4">
+    `attribution_check` compares conversions in Google Ads and GA4 for the period, optionally for specific events such as `sign_up` or `purchase`, and explains the gap. A gap in line with the visitors who decline cookies is consent, not broken tracking.
+  </Step>
+  <Step title="Check the landing pages">
+    `landing_page_analysis` finds pages that get paid traffic but no conversions, for example after a relaunch.
+  </Step>
+  <Step title="Check the searches">
+    `get_search_terms` shows whether different searches triggered the ads.
+  </Step>
+  <Step title="Look for changes">
+    `get_change_history` for the days before the drop: budget cuts, bidding changes, paused keywords or ads, and recommendations Google applied by itself. `get_ad_performance` for ads that were newly disapproved or limited.
+  </Step>
+  <Step title="Diagnosis">
+    One explanation that combines these findings. If tracking looks broken, the AI continues with [checking conversion tracking](/guides/conversion-tracking).
+  </Step>
+</Steps>
+
+## What to keep in mind
+
+- **The last days are not complete.** Conversions keep arriving for a day or more after the click. Compare complete days.
+- **Consent first.** Only call tracking broken when consent can't explain the gap, for example when GA4 shows nothing for any traffic source.
+
+## Related
+
+- [Check and fix conversion tracking](/guides/conversion-tracking)
+- [Weekly reports and alerts](/cloud/reports-and-alerts): AdLoop Cloud warns by email when conversions drop or tracking stops.

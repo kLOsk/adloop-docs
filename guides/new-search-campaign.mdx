@@ -1,0 +1,53 @@
+---
+title: "New Search campaign"
+description: "From keyword research to a reviewed, paused campaign with ads and sitelinks."
+---
+
+A new campaign takes several approved steps. The AI checks the account first, so it doesn't build on missing conversion tracking, and creates everything paused until you have reviewed it.
+
+**Ask, for example:** *"Set up a Search campaign for our accounting software in Germany, €30 a day."*
+
+## What the AI does
+
+<Steps>
+  <Step title="Check the account">
+    `get_campaign_performance` for the existing campaigns and their names, and `attribution_check` to make sure conversions are tracked. Without working tracking, the AI says so before building anything.
+  </Step>
+  <Step title="Research keywords and budget">
+    `discover_keywords` for ideas with search volumes and bid ranges, `estimate_budget` for the clicks, cost and conversions a budget buys.
+  </Step>
+  <Step title="Draft the campaign">
+    `draft_campaign` with the daily budget, bidding (Maximize conversions unless you want something else), locations and the first ad group with its keywords. The campaign is created paused.
+  </Step>
+  <Step title="Write the ads">
+    `draft_responsive_search_ad` with 8 to 10 headlines, 3 or 4 descriptions and display paths, in the language of the landing page, after the AI has checked that the page exists. `draft_ad_group` adds further ad groups for other keyword themes.
+  </Step>
+  <Step title="Add sitelinks and negatives">
+    `draft_sitelinks` with at least four links to real pages. If the account has a shared negative keyword list, `attach_shared_set_to_campaigns` adds it, because new campaigns don't inherit it.
+  </Step>
+  <Step title="Switch it on">
+    `enable_entity` once you have reviewed the campaign, ads and sitelinks.
+  </Step>
+</Steps>
+
+## What AdLoop refuses
+
+- A campaign without locations.
+- Broad match keywords without Smart Bidding (Maximize conversions, target CPA or target ROAS), the most common cause of wasted spend.
+- A daily budget above the maximum you set.
+- Ads and sitelinks that point to pages that don't load.
+
+The preview also warns when the budget is below five times the target cost per conversion. Search campaigns take no language targeting since Google retired it in September 2026: write the ads in the language you want to reach.
+
+## Other campaign types
+
+- **Shopping**: the Merchant Center feed comes first (`get_merchant_feed_health`), then `draft_shopping_campaign`.
+- **Performance Max**: images go to the asset library first (`draft_library_image_assets`), then `draft_pmax_campaign` with texts and images in one asset group.
+- **Demand Gen**: `draft_campaign` with `channel_type="DEMAND_GEN"`, then `draft_demand_gen_ad` and an audience.
+
+Ask for the type you want and the AI walks through its steps.
+
+## Related
+
+- Self-hosted Claude Code: the `/adloop-create-campaign`, `/adloop-create-ad` and `/adloop-budget-plan` [slash commands](/connect/skills-and-plugins#slash-commands-claude-code-self-hosted).
+- [The safety model](/concepts/safety-model)

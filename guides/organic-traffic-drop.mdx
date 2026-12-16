@@ -1,0 +1,35 @@
+---
+title: "Organic traffic dropped"
+description: "Find the day, the pages and the cause when Google search traffic falls."
+---
+
+Search Console holds the answer to most organic drops: when it happened, which pages and queries lost, and whether Google still indexes the pages. The AI reads it and checks your own changes around the same date.
+
+**Ask, for example:** *"Why did our Google traffic drop?"* or *"Compare organic clicks with last year."*
+
+## What the AI does
+
+<Steps>
+  <Step title="Diagnose the drop">
+    `diagnose_gsc_traffic_drop` compares the recent period with the one before, finds the day clicks stepped down, lists the pages, queries, devices and countries that lost most, and checks the top losing pages for indexing problems.
+  </Step>
+  <Step title="Drill in">
+    `compare_gsc_periods` for one dimension or other periods. For year over year it compares dates 364 days apart, so the weekdays line up.
+  </Step>
+  <Step title="Check indexing">
+    `check_gsc_indexing` checks up to 25 pages at a time, such as your ads' landing pages; `inspect_gsc_url` looks at one page in detail.
+  </Step>
+  <Step title="Look for your own changes">
+    `list_gtm_versions` and `get_gtm_version_diff` show Tag Manager publishes around the date, `get_change_history` changes in Google Ads.
+  </Step>
+</Steps>
+
+## What to keep in mind
+
+- **Search Console lags by about two days**, and the last days can still change.
+- **Indexing requests stay in Search Console.** The API can't request indexing of a page; use **Request indexing** in Search Console itself.
+- **Rows don't add up to the totals.** Search Console leaves out anonymized queries row by row.
+
+## Related
+
+- [Search Console integration](/integrations/search-console)

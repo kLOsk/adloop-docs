@@ -53,7 +53,16 @@
       {
         "group": "Guides",
         "pages": [
-          "guides/workflows"
+          "guides/workflows",
+          "guides/performance-review",
+          "guides/negative-keywords",
+          "guides/conversions-dropped",
+          "guides/conversion-tracking",
+          "guides/new-search-campaign",
+          "guides/organic-traffic-drop",
+          "guides/reddit-ads-review",
+          "guides/linkedin-ads-review",
+          "guides/read-only-access"
         ]
       },
       {

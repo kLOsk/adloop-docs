@@ -1,0 +1,36 @@
+---
+title: "Reddit Ads review"
+description: "Spend, conversions and the usual reasons Reddit campaigns don't deliver."
+---
+
+Reddit campaigns fail for a few typical reasons: an ad that was rejected, a pixel that never sent the conversion event, or a change someone made. The AI checks them after the numbers.
+
+**Ask, for example:** *"How are my Reddit ads doing?"*
+
+## What the AI does
+
+<Steps>
+  <Step title="Performance">
+    `get_reddit_performance` at campaign level with `compact=true`, then ad groups or ads for the biggest spenders. Breakdowns by community, placement, country and more are available.
+  </Step>
+  <Step title="Changes">
+    `get_reddit_account_history` when performance moved suddenly: a budget, bid, targeting or status change explains most cliffs.
+  </Step>
+  <Step title="Conversion tracking">
+    `get_reddit_pixels` when conversions are zero or implausibly low. A pixel that never sent the event an ad group optimizes for explains most of these cases.
+  </Step>
+  <Step title="Ad review">
+    `get_reddit_ads` for rejected ads with the reason, and ads still waiting for approval.
+  </Step>
+</Steps>
+
+## What to keep in mind
+
+- **Status has two layers.** What you set (active, paused) and what Reddit does with it (pending approval, rejected, blocked by billing). The AI reports the second.
+- **Report data lags up to six hours.** A window that ends today can be empty or incomplete.
+- **Schedules use each viewer's local time**, so an evening schedule reaches US viewers until the next morning in Europe.
+- **Compare platforms on cost per conversion**, never on CTR: feed placements behave differently from search.
+
+## Related
+
+- [Reddit Ads integration](/integrations/reddit-ads)

@@ -1,0 +1,36 @@
+---
+title: "LinkedIn Ads review"
+description: "Leads, conversions, reach and who actually saw your LinkedIn ads."
+---
+
+LinkedIn is expensive per click by design, so the review is about leads and conversions, and about whether the ads reached the people you meant to reach.
+
+**Ask, for example:** *"Is LinkedIn worth it for us?"* or *"Who saw our LinkedIn ads last month?"*
+
+## What the AI does
+
+<Steps>
+  <Step title="Performance">
+    `get_linkedin_performance` for spend, impressions, reach, frequency, clicks, conversions, leads and cost per lead, by campaign or creative. `breakdown="device"` shows how much ran in the mobile app, `breakdown="placement"` separates LinkedIn from its Audience Network.
+  </Step>
+  <Step title="Conversion setup">
+    `get_linkedin_conversion_setup` when the account spends without conversions or leads: the Insight Tag, the conversions and which campaigns they're attached to. A conversion only counts for campaigns it's attached to.
+  </Step>
+  <Step title="Targeting against reality">
+    `get_linkedin_targeting` for who each campaign asks for, `get_linkedin_demographics` for who saw the ads: job functions, seniorities, industries, company sizes and companies.
+  </Step>
+  <Step title="Try other targeting">
+    `estimate_linkedin_audience` for the audience size and suggested bids of different targeting, before you change it in Campaign Manager.
+  </Step>
+</Steps>
+
+## What to keep in mind
+
+- **AdLoop reads LinkedIn only.** Changes are made in Campaign Manager.
+- **Frequency of 5 or more** means the audience is small for the budget or the ads are worn out.
+- **Demographics are approximate** and arrive one to two days late. Judge the audience on impressions, not on demographic spend.
+- **Reach and frequency** come only for periods of up to 92 days.
+
+## Related
+
+- [LinkedIn Ads integration](/integrations/linkedin-ads)

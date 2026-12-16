@@ -1,0 +1,40 @@
+---
+title: "Performance review"
+description: "Where the money goes, what converts, and what to change first, across your Google Ads account."
+---
+
+The review to run at the start of a week or before a client call. The AI looks at the whole account first and only drills into the campaigns that need it, so a large account doesn't flood the conversation.
+
+**Ask, for example:** *"How are my Google Ads doing this month?"* or *"Give me an audit of the account, worst problems first."*
+
+## What the AI does
+
+<Steps>
+  <Step title="Account overview">
+    `get_campaign_performance` with `compact=true` returns totals, the top campaigns and ready-made lists: campaigns that spend without converting, converting campaigns that lose impressions to budget, and impression share lost to budget and to rank. With Performance Max campaigns in the account, `get_pmax_performance` adds asset group ad strength and the network split.
+  </Step>
+  <Step title="Real cost per conversion">
+    `analyze_campaign_conversions` puts Google Ads cost and clicks next to GA4 sessions and conversions, compares paid with organic traffic, and allows for visitors who decline cookies.
+  </Step>
+  <Step title="Keywords and searches">
+    `get_keyword_performance` for quality scores and competitive metrics, `get_search_terms` for the searches that triggered the ads and the ones that cost money without converting.
+  </Step>
+  <Step title="What changed">
+    If spend, clicks or conversions moved sharply, `get_change_history` shows who changed budgets, bids, keywords or ads in the days before, including recommendations Google applied by itself. `get_ad_performance` finds ads that were disapproved or are limited.
+  </Step>
+  <Step title="Summary and next steps">
+    A table of the campaigns with spend, clicks, conversions, cost per conversion and CTR, what works and what doesn't, and a ranked list of actions with their likely impact. `get_recommendations` adds Google's own suggestions if you ask for them.
+  </Step>
+</Steps>
+
+## What to keep in mind
+
+- **Clicks above sessions is normal.** Google Ads counts every click, GA4 only visitors who accepted analytics cookies. Two to five clicks per session is common for European traffic and not a tracking problem.
+- **Impression share is capped by Google.** A value of 9.99 % means "under 10 %", and 90.01 % lost means "over 90 %".
+- **Budget-lost share can mislead.** For Maximize conversions or conversion value without a target, Google says its budget-lost column doesn't apply. AdLoop marks those campaigns instead of calling them short of budget.
+
+## Related
+
+- [Cut wasted spend](/guides/negative-keywords) once the review has found the expensive searches.
+- [Conversions dropped](/guides/conversions-dropped) if the numbers fell.
+- Self-hosted Claude Code: the `/adloop-analyze-performance` and `/adloop-optimize-campaign` [slash commands](/connect/skills-and-plugins#slash-commands-claude-code-self-hosted) run this review.

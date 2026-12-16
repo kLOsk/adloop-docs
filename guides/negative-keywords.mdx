@@ -1,0 +1,39 @@
+---
+title: "Cut wasted spend"
+description: "Find the searches that cost money without converting and block them with negative keywords."
+---
+
+Search terms are where most wasted spend hides. The AI finds them, checks what is already blocked, and prepares negative keywords for you to approve.
+
+**Ask, for example:** *"Which search terms waste money? Block them."* or *"Find irrelevant searches in the brand campaign."*
+
+## What the AI does
+
+<Steps>
+  <Step title="Find the waste">
+    `get_search_terms` lists the searches with clicks, cost and conversions, and marks candidates that cost money without converting. The AI groups them by theme and adds up what they cost.
+  </Step>
+  <Step title="Check what's already blocked">
+    `get_negative_keywords` for negatives on the campaign, `get_negative_keyword_lists` for shared lists, `get_negative_keyword_list_keywords` for what they contain and `get_negative_keyword_list_campaigns` for where they apply. Nothing gets added twice.
+  </Step>
+  <Step title="Prepare the change">
+    One of three tools, depending on what exists:
+    - `add_to_negative_keyword_list` when a suitable shared list exists,
+    - `propose_negative_keyword_list` for a new shared list attached to the campaign,
+    - `add_negative_keywords` for negatives on one campaign only.
+  </Step>
+  <Step title="Approve it">
+    The preview lists the keywords and their match type. A test run lets Google check the change; then you apply it.
+  </Step>
+</Steps>
+
+## What to keep in mind
+
+- **A search with clicks and no conversion is a candidate, not a verdict.** A search that leads to calls or offline sales can look wasted. Review the list before you approve it.
+- **Shared lists are easier to keep.** One list for "jobs", "free" or competitor names can serve every campaign. New campaigns don't inherit shared lists by themselves; the AI attaches them with `attach_shared_set_to_campaigns`.
+- **Microsoft Advertising works the same way** with `get_microsoft_search_terms`, `propose_microsoft_negative_keyword_list` and `add_microsoft_negative_keywords`. There, every negative keyword preview also names active keywords it would block.
+
+## Related
+
+- [Performance review](/guides/performance-review) to find where to start.
+- [Google Ads integration](/integrations/google-ads) for everything else AdLoop can do there.
