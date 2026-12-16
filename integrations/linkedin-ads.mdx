@@ -1,9 +1,9 @@
 ---
 title: "LinkedIn Ads"
-description: "Read LinkedIn campaigns, ads and results in your AI assistant: spend, clicks, conversions, leads and cost per lead."
+description: "LinkedIn campaigns, ads, lead forms and results in your AI assistant: analyze, change and build campaigns with a preview first."
 ---
 
-AdLoop reads LinkedIn Ads next to Google Ads, Reddit Ads and Microsoft Advertising: ad accounts, campaign groups, campaigns, ads with their copy, and performance per account, campaign group, campaign or ad. LinkedIn is **read-only** for now: your AI analyzes, and changes stay in LinkedIn Campaign Manager.
+AdLoop reads LinkedIn Ads next to Google Ads, Reddit Ads and Microsoft Advertising: ad accounts, campaign groups, campaigns, ads with their copy, and performance per account, campaign group, campaign or ad. Self-hosted, your AI can also change and build campaigns: pause and enable, budgets, bids, end dates, new campaign groups, campaigns, ads and lead forms, each with a preview and your approval. On **AdLoop Cloud, LinkedIn is read-only** for now: LinkedIn lets one app change only a few ad accounts until it grants the Standard tier, and all of Cloud shares one app.
 
 LinkedIn is a separate connection: its own sign-in, its own ad account selection. Use it next to the other platforms or on its own.
 
@@ -36,7 +36,7 @@ LinkedIn is a separate connection: its own sign-in, its own ad account selection
   </Tab>
 </Tabs>
 
-AdLoop asks LinkedIn for three permissions: reading your ad accounts, reading their reporting, and managing them (requested now so the later write tools need no new sign-in). It asks for nothing about your profile, your posts or your company page.
+AdLoop asks LinkedIn for three permissions: reading your ad accounts, reading their reporting, and managing them (the write tools use the last one). It asks for nothing about your profile, your posts or your company page.
 
 ## Tools
 
@@ -52,8 +52,29 @@ AdLoop asks LinkedIn for three permissions: reading your ad accounts, reading th
 | `get_linkedin_conversion_setup` | Conversion tracking audit: the Insight Tag and the sites it was last seen on, every conversion with its rule, attribution windows, last event and campaigns, and spending campaigns without a conversion |
 | `search_linkedin_targeting` | Find targeting values by name for a facet: places, job titles, skills, companies, industries, functions, seniorities, company sizes, languages |
 | `estimate_linkedin_audience` | Audience size, LinkedIn's suggested CPM and CPC bids with bid and budget limits, the account's recent CPM and CPC, and impressions and clicks per day for a budget, for Sponsored Content, text ads or message ads (priced per send); for new targeting or a what-if on a running campaign. Creates nothing |
+| `get_linkedin_lead_forms` | The account's lead forms with state, headline, questions, privacy link and thank-you page. The submitted leads need LinkedIn's separate Lead Sync product and are not read |
 
 The full list with parameters is in the [tool reference](/reference/tools#linkedin-ads-linkedin_ads); the toolset slug is `linkedin_ads`.
+
+## Changing and building campaigns (self-hosted)
+
+| Tool | What it does |
+|---|---|
+| `pause_linkedin_entity` / `enable_linkedin_entity` | Pause or enable a campaign group, campaign or ad; enabling a draft launches it (double confirmation). An ad in LinkedIn's review can't be paused |
+| `update_linkedin_campaign` | Daily budget (capped by your maximum daily budget), total budget, bid and end date; removing the total budget or end date needs a double confirmation |
+| `update_linkedin_campaign_group` | Total budget and end date of a group; LinkedIn requires an end date with a group's total budget |
+| `draft_linkedin_campaign_group` | A new campaign group |
+| `draft_linkedin_campaign` | A new campaign: objective, format, targeting, budget, bidding (automated, manual or target cost) and schedule; the Audience Network and audience expansion stay off unless you ask |
+| `draft_linkedin_ad` | A new ad: a company page post as Sponsored Content (with a lead form in lead generation campaigns) or a text ad |
+| `draft_linkedin_lead_form` / `update_linkedin_lead_form` | A new lead form with LinkedIn's profile fields or your own questions; later its texts and links, or archiving it |
+
+Everything new is created as a LinkedIn **draft** and delivers nothing until you launch it with `enable_linkedin_entity`. AdLoop can't read or create company page posts: for a Sponsored Content ad, give your AI the post's link (it must contain `urn:li:share` or `urn:li:ugcPost`). Text ads need no post.
+
+LinkedIn has no test mode for changes, so the test run reads the campaign again and refuses if a field the plan changes is different from the preview; the real change repeats the check before it sends. A change made in Campaign Manager in between is refused, not overwritten.
+
+<Note>
+A LinkedIn app on the Development tier may change only the ad accounts on its list, at most five. Add yours in the LinkedIn developer portal: your app → Products → Advertising API → View Ad Accounts → Add Ad Account. Reading works for every account.
+</Note>
 
 ## Reading LinkedIn's numbers
 
