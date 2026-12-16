@@ -11,10 +11,10 @@ The safety model does not depend on the skill. Previews, dry runs, budget caps a
 
 | App | How to install | What it adds |
 |-----|----------------|--------------|
-| Claude (claude.ai, Cowork, Claude Code) | Add **AdLoop Cloud** from Claude's plugin directory | The server connection and the AdLoop skill |
+| Claude (claude.ai, Cowork, Claude Code) | Add **AdLoop Cloud** from Claude's plugin directory | The server connection, the AdLoop skill and the slash commands |
 | ChatGPT and Codex | Add **AdLoop Cloud** from the plugin directory ([ChatGPT guide](/connect/chatgpt)) | The server connection and the AdLoop skill |
-| Gemini CLI | `gemini extensions install https://github.com/kLOsk/adloop-plugins` | The server connection and the rules as context (`GEMINI.md`) |
-| Cursor | From source until the Marketplace listing is live: clone [adloop-plugins](https://github.com/kLOsk/adloop-plugins) into `~/.cursor/plugins/local/adloop` and restart Cursor | The server connection and the rules as a Cursor rule |
+| Gemini CLI | `gemini extensions install https://github.com/kLOsk/adloop-plugins` | The server connection, the rules as context (`GEMINI.md`) and the slash commands |
+| Cursor | From source until the Marketplace listing is live: clone [adloop-plugins](https://github.com/kLOsk/adloop-plugins) into `~/.cursor/plugins/local/adloop` and restart Cursor | The server connection, the rules as a Cursor rule and the slash commands |
 | Any other MCP client | Add `https://mcp.getadloop.com/mcp` ([more clients](/connect/more-clients)) | The server sends a short version of the rules with every connection |
 
 The plugins contain no executable code: no hooks, no local servers. Their only network connection is to `https://mcp.getadloop.com/mcp`. The directory entries for Claude and ChatGPT are updated by us; you don't reinstall anything when the rules change.
@@ -41,6 +41,27 @@ Detail the AI only needs for some tasks lives in reference files that it reads w
 | LinkedIn Ads | LinkedIn reports, targeting, demographics and campaign planning |
 | Location and language targeting | Google Ads IDs for common countries and languages |
 
+## Slash commands
+
+The plugins for Claude, Cursor and Gemini CLI add commands for tasks you run often. Type the command, then what it should cover, for example `/adloop:diagnose-tracking sign-ups since the relaunch`.
+
+| Command | What it does |
+|---------|--------------|
+| `analyze-performance` | Google Ads and GA4 performance review with cross-channel findings and ranked actions |
+| `optimize-campaign` | The full optimization checklist for one campaign, in order of impact |
+| `diagnose-tracking` | Tracking and conversion diagnosis across Google Ads, GA4 and your code, with the fix in one approved change |
+| `create-campaign` | A new Search campaign with the checks before drafting, then ads, sitelinks and shared negatives |
+| `create-ad` | A responsive search ad with validation and safety checks |
+| `budget-plan` | Keyword ideas and a budget estimate from Keyword Planner |
+
+How they're named in each app:
+
+- **Claude**: with the plugin's name, `/adloop:analyze-performance`.
+- **Cursor and Gemini CLI**: `/analyze-performance` and so on.
+- **Claude Code, self-hosted**: `/adloop-analyze-performance` and so on, installed by `adloop install-rules`.
+
+ChatGPT and Codex have no slash commands for plugins; ask for the task in your own words, and the AdLoop skill covers the same steps. The [workflow guides](/guides/workflows) show what each task does.
+
 ## Self-hosted
 
 The Cloud plugins point at AdLoop Cloud. If you run AdLoop yourself, install the rules for your own server:
@@ -51,7 +72,7 @@ The Cloud plugins point at AdLoop Cloud. If you run AdLoop yourself, install the
     adloop install-rules
     ```
 
-    This writes the rules into `~/.claude/CLAUDE.md`, between markers that leave the rest of the file alone, and adds the slash commands below. The full rules take about 30,000 tokens in every Claude Code session. With `--lazy`, only a short pointer goes into `CLAUDE.md`, and Claude reads the rules file (`~/.adloop/rules/adloop.md`) when AdLoop is in use: lighter, but Claude may skip it.
+    This writes the rules into `~/.claude/CLAUDE.md`, between markers that leave the rest of the file alone, and adds the [slash commands](#slash-commands). The full rules take about 30,000 tokens in every Claude Code session. With `--lazy`, only a short pointer goes into `CLAUDE.md`, and Claude reads the rules file (`~/.adloop/rules/adloop.md`) when AdLoop is in use: lighter, but Claude may skip it.
 
     `adloop update-rules` refreshes the rules after an upgrade, `adloop uninstall-rules` removes them and the commands. `--no-commands` installs the rules without the slash commands.
   </Tab>
@@ -62,17 +83,6 @@ The Cloud plugins point at AdLoop Cloud. If you run AdLoop yourself, install the
     Every client gets the short rules the server sends when it connects. For the full rules, paste [`adloop.md`](https://github.com/kLOsk/adloop/blob/main/src/adloop/rules/adloop.md) into your client's project instructions or custom instructions, if it has them.
   </Tab>
 </Tabs>
-
-### Slash commands (Claude Code, self-hosted)
-
-| Command | What it does |
-|---------|--------------|
-| `/adloop-analyze-performance` | Google Ads and GA4 performance review with cross-channel findings and ranked actions |
-| `/adloop-optimize-campaign` | The full optimization checklist for one campaign |
-| `/adloop-diagnose-tracking` | Tracking and conversion diagnosis across Google Ads, GA4 and your code |
-| `/adloop-create-campaign` | A new Search campaign with the pre-write checks |
-| `/adloop-create-ad` | A responsive search ad with validation and safety checks |
-| `/adloop-budget-plan` | A budget estimate for keywords from Keyword Planner |
 
 ## Where the rules come from
 
