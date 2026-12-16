@@ -1,0 +1,79 @@
+---
+title: "Skills and plugins"
+description: "The AdLoop skill teaches your AI which tool to use, what to check before a change, and how to read the numbers."
+---
+
+AdLoop's tools give your AI access to your ad accounts. The **AdLoop skill** tells it how to use them well: which tool answers which question, which checks to run before drafting a change, and how to read the data, for example why Google Ads clicks and GA4 sessions differ under a cookie banner.
+
+The safety model does not depend on the skill. Previews, dry runs, budget caps and paused new campaigns are enforced by the server, so they hold even for an AI that never read a word of it. The skill makes the work better, not safer.
+
+## What you get in each app
+
+| App | How to install | What it adds |
+|-----|----------------|--------------|
+| Claude (claude.ai, Cowork, Claude Code) | Add **AdLoop Cloud** from Claude's plugin directory | The server connection and the AdLoop skill |
+| ChatGPT and Codex | Add **AdLoop Cloud** from the plugin directory ([ChatGPT guide](/connect/chatgpt)) | The server connection and the AdLoop skill |
+| Gemini CLI | `gemini extensions install https://github.com/kLOsk/adloop-plugins` | The server connection and the rules as context (`GEMINI.md`) |
+| Cursor | From source until the Marketplace listing is live: clone [adloop-plugins](https://github.com/kLOsk/adloop-plugins) into `~/.cursor/plugins/local/adloop` and restart Cursor | The server connection and the rules as a Cursor rule |
+| Any other MCP client | Add `https://mcp.getadloop.com/mcp` ([more clients](/connect/more-clients)) | The server sends a short version of the rules with every connection |
+
+The plugins contain no executable code: no hooks, no local servers. Their only network connection is to `https://mcp.getadloop.com/mcp`. The directory entries for Claude and ChatGPT are updated by us; you don't reinstall anything when the rules change.
+
+## What the skill covers
+
+- **Tool choice**: the tool for each kind of question, from a quick performance check to a funnel or an attribution comparison, and when `run_gaql` is the better route.
+- **Checks before a change**: bidding strategy before broad match keywords, conversion tracking before more ads or keywords, quality scores, and a working landing page before an ad or sitelink.
+- **The approval flow**: how to present a preview, when the approval card appears, why a test run comes first, and what to do after `NOT_CONFIRMED` or a partial apply.
+- **Reading the data**: the consent gap between ad clicks and GA4 sessions, impression share caps, delayed and approximate figures on Reddit and LinkedIn, and comparing platforms on cost per conversion instead of CTR.
+- **Step-by-step patterns** for common tasks. The [workflows](/guides/workflows) page shows the most important ones.
+- **Reference material**: ad copy character limits, location and language targeting, and the Google Ads Query Language.
+
+Detail the AI only needs for some tasks lives in reference files that it reads when the task calls for them, so it doesn't fill the context of every conversation:
+
+| Reference | Covers |
+|-----------|--------|
+| Google Ads tools | Google Ads read, write and planning tools, Merchant Center and offline conversion uploads |
+| Google Ads playbooks | Step-by-step patterns for campaigns, ads, keywords, audiences, bids and budgets |
+| GAQL | Query syntax, common resources and fields, and the rules behind most query errors |
+| Analytics and tracking | GA4, the cross-checks between Ads and GA4, conversion tracking setup, Tag Manager, Search Console and page speed |
+| Microsoft Advertising | Microsoft reads and writes, location intent and the image extension rules |
+| Reddit Ads | Reddit reads and writes, targeting, schedules and post types |
+| LinkedIn Ads | LinkedIn reports, targeting, demographics and campaign planning |
+| Location and language targeting | Google Ads IDs for common countries and languages |
+
+## Self-hosted
+
+The Cloud plugins point at AdLoop Cloud. If you run AdLoop yourself, install the rules for your own server:
+
+<Tabs>
+  <Tab title="Claude Code">
+    ```bash
+    adloop install-rules
+    ```
+
+    This writes the rules into `~/.claude/CLAUDE.md`, between markers that leave the rest of the file alone, and adds the slash commands below. The full rules take about 30,000 tokens in every Claude Code session. With `--lazy`, only a short pointer goes into `CLAUDE.md`, and Claude reads the rules file (`~/.adloop/rules/adloop.md`) when AdLoop is in use: lighter, but Claude may skip it.
+
+    `adloop update-rules` refreshes the rules after an upgrade, `adloop uninstall-rules` removes them and the commands. `--no-commands` installs the rules without the slash commands.
+  </Tab>
+  <Tab title="Cursor">
+    Copy `.cursor/rules/adloop.mdc` from the [AdLoop repository](https://github.com/kLOsk/adloop) into your project's `.cursor/rules/` folder.
+  </Tab>
+  <Tab title="Other clients">
+    Every client gets the short rules the server sends when it connects. For the full rules, paste [`adloop.md`](https://github.com/kLOsk/adloop/blob/main/src/adloop/rules/adloop.md) into your client's project instructions or custom instructions, if it has them.
+  </Tab>
+</Tabs>
+
+### Slash commands (Claude Code, self-hosted)
+
+| Command | What it does |
+|---------|--------------|
+| `/adloop-analyze-performance` | Google Ads and GA4 performance review with cross-channel findings and ranked actions |
+| `/adloop-optimize-campaign` | The full optimization checklist for one campaign |
+| `/adloop-diagnose-tracking` | Tracking and conversion diagnosis across Google Ads, GA4 and your code |
+| `/adloop-create-campaign` | A new Search campaign with the pre-write checks |
+| `/adloop-create-ad` | A responsive search ad with validation and safety checks |
+| `/adloop-budget-plan` | A budget estimate for keywords from Keyword Planner |
+
+## Where the rules come from
+
+The skill, the Cursor rule and the Gemini context are all generated from one open-source rules file in the [AdLoop repository](https://github.com/kLOsk/adloop), so every app gets the same guidance. The plugin manifests live in [kLOsk/adloop-plugins](https://github.com/kLOsk/adloop-plugins).

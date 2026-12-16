@@ -27,6 +27,7 @@
         "group": "Connect your AI",
         "pages": [
           "connect/overview",
+          "connect/skills-and-plugins",
           "connect/claude-ai",
           "connect/chatgpt",
           "connect/mistral-vibe",
@@ -47,6 +48,12 @@
           "concepts/safety-model",
           "concepts/toolsets",
           "concepts/consent-and-data"
+        ]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "guides/workflows"
         ]
       },
       {

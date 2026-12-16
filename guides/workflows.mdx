@@ -1,0 +1,103 @@
+---
+title: "Workflows"
+description: "The tools AdLoop's skill uses for common tasks, in the order it uses them."
+---
+
+You don't call tools yourself: you ask in plain language, and your AI picks them. This page shows what happens behind the most common requests, so you know what to ask for and can follow along. The [AdLoop skill](/connect/skills-and-plugins) teaches your AI these sequences; without it, ask for the steps by name.
+
+Every change in these workflows ends the same way:
+
+1. A write tool (`draft_*`, `add_*`, `update_*`, `pause_entity`, ...) returns a **preview**. Nothing has changed yet.
+2. You review it on the approval card, or in the chat in apps without cards.
+3. A **test run** checks the change without applying it. For Google Ads, Google itself validates the exact request.
+4. **Apply** makes the change. New campaigns and ads start paused.
+
+See [the safety model](/concepts/safety-model) for the details, and the [tool reference](/reference/tools) for every tool named below.
+
+## Performance review
+
+*"How are my Google Ads doing this month?"*
+
+1. `get_campaign_performance` with `compact=true` for spend, clicks, conversions, cost per conversion and impression share across the account. With Performance Max campaigns in the list, `get_pmax_performance` adds asset group ad strength.
+2. `analyze_campaign_conversions` when the question is about conversions or cost per conversion: Google Ads and GA4 side by side, with the consent gap taken into account.
+3. `get_keyword_performance` and `get_search_terms` for quality scores and the searches that triggered the ads.
+4. If something moved sharply, `get_change_history` for the days before (budgets, bids, paused ads, recommendations Google applied by itself), and `get_ad_performance` for ads that were disapproved or limited.
+5. The AI sums up what works and what doesn't, with a ranked list of actions. `get_recommendations` adds Google's own suggestions if you want them.
+
+For one campaign in depth, ask for the optimization checklist (`/adloop-optimize-campaign` in self-hosted Claude Code).
+
+## Cut wasted spend with negative keywords
+
+*"Which search terms waste money? Block them."*
+
+1. `get_search_terms` for searches with clicks and cost but no conversions, grouped by theme.
+2. `get_negative_keywords` and `get_negative_keyword_lists` (with `get_negative_keyword_list_keywords`) to see what's already blocked, so nothing is added twice.
+3. One of three write tools:
+    - `add_to_negative_keyword_list` when a suitable shared list exists,
+    - `propose_negative_keyword_list` for a new shared list attached to a campaign,
+    - `add_negative_keywords` for negatives on one campaign only.
+4. Preview, test run and apply as above.
+
+## Conversions dropped
+
+*"Our conversions halved last week. Why?"*
+
+1. `attribution_check` compares conversions in Google Ads and GA4 for the period and explains the gap. A gap that matches the share of visitors who decline cookies is consent, not broken tracking.
+2. `landing_page_analysis` finds pages that get paid traffic but no conversions.
+3. `get_search_terms` shows whether the searches changed.
+4. `get_change_history` for the days before the drop, and `get_ad_performance` for newly disapproved ads.
+5. If tracking looks broken, continue with the next workflow.
+
+## Check and fix conversion tracking
+
+*"Is my conversion tracking set up correctly?"*
+
+1. If your website's code is open in the AI app, the AI collects the events it sends, and `validate_tracking` compares them with what GA4 actually receives.
+2. `audit_ga4_property` checks the property: data retention, the link to Google Ads, data streams that stopped sending, key events that never fire.
+3. `check_key_event_imports` shows which GA4 key events reach Google Ads, and which are imported but get nothing, or only count as secondary.
+4. `draft_conversion_tracking_setup` plans the missing steps in one change: linking GA4 and Google Ads, marking key events, auto-tagging, importing the conversion actions and making them count for bidding.
+5. Events your site doesn't send yet need code: `generate_tracking_code` writes the snippet, and `run_realtime_report` confirms it arrives after you deploy it.
+
+## New Search campaign
+
+*"Set up a Search campaign for our accounting software in Germany, €30 a day."*
+
+1. `get_campaign_performance` for the existing campaigns and their names, and `attribution_check` to make sure conversions are tracked. Without tracking, the AI says so before building anything.
+2. `discover_keywords` and `estimate_budget` for keyword ideas, search volumes and what the budget buys.
+3. `draft_campaign` with budget, bidding (Maximize conversions by default), locations and the first ad group with keywords. Locations are required; broad match is refused without Smart Bidding. The campaign is created paused.
+4. `draft_responsive_search_ad` for the ads, after the landing page has been checked, and `draft_sitelinks` for at least four sitelinks.
+5. `attach_shared_set_to_campaigns` if the account already has a shared negative keyword list.
+6. `enable_entity` once you have reviewed everything.
+
+Shopping, Performance Max and Demand Gen campaigns follow their own sequences (images first for Performance Max and Demand Gen, a healthy Merchant Center feed first for Shopping). Ask for the campaign type you want and the AI walks through it.
+
+## Organic traffic dropped
+
+*"Why did our Google traffic drop?"*
+
+1. `diagnose_gsc_traffic_drop` finds the day clicks stepped down, the pages, queries, devices and countries that lost most, and checks the top losing pages for indexing problems.
+2. `compare_gsc_periods` drills into one dimension or compares other periods, for example year over year.
+3. `check_gsc_indexing` checks more pages, such as your ads' landing pages.
+4. `list_gtm_versions` and `get_change_history` look for a Tag Manager publish or an ads change around the same date.
+
+## Reddit Ads review
+
+*"How are my Reddit ads doing?"*
+
+1. `get_reddit_performance` at campaign level, then ad group or ad for the biggest spenders.
+2. `get_reddit_account_history` when performance moved suddenly: someone may have changed a budget, bid or targeting.
+3. `get_reddit_pixels` when conversions are zero or implausibly low. A pixel that never sent the event an ad group optimizes for explains most of these cases.
+4. `get_reddit_ads` for rejected ads and ads still waiting for approval.
+
+Reddit is compared with Google Ads on cost per conversion, never on CTR: feed placements behave differently from search.
+
+## LinkedIn Ads review
+
+*"Is LinkedIn worth it for us?"*
+
+1. `get_linkedin_performance` for spend, reach, frequency, clicks, conversions and leads. A frequency of 5 or more means the audience is small for the budget.
+2. `get_linkedin_conversion_setup` when the account spends without conversions or leads: a conversion only counts for the campaigns it is attached to.
+3. `get_linkedin_targeting` for who each campaign asks for, and `get_linkedin_demographics` for who actually saw the ads.
+4. `estimate_linkedin_audience` to try other targeting before you change it in Campaign Manager. LinkedIn changes aren't available in AdLoop yet.
+
+LinkedIn is judged on cost per lead or conversion; high CPCs are normal for B2B targeting.
