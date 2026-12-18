@@ -40,11 +40,12 @@ Google Ads reads, writes, and planning.
 | `discover_keywords` | Read | Discover new keyword ideas using Google Ads Keyword Planner. |
 | `draft_ad_group` | Write | Draft a new ad group within an existing campaign — returns a PREVIEW, does NOT create. |
 | `draft_ai_max_settings` | Write | Draft AI Max controls for a Search campaign — returns a PREVIEW. |
+| `draft_asset_group` | Write | Draft a further asset group in an existing Performance Max campaign — returns a PREVIEW. |
 | `draft_asset_group_assets` | Write | Draft adding and/or removing assets of a Performance Max asset group — returns a PREVIEW. |
 | `draft_asset_group_signals` | Write | Draft adding search themes or an audience signal to a Performance Max asset group, or removing signals — PREVIEW. |
 | `draft_assign_custom_conversion_goal` | Write | Point a campaign at a custom conversion goal — returns a PREVIEW. |
 | `draft_audience_attachment` | Write | Draft attaching audiences to a campaign or ad group as observation, targeting or exclusion: returns a PREVIEW. |
-| `draft_bid_adjustments` | Write | Draft bid adjustments for a campaign's devices, locations or ad schedule windows — returns a PREVIEW. |
+| `draft_bid_adjustments` | Write | Draft bid adjustments for a campaign's devices, locations or ad schedule windows, or an ad group's devices and demographics — returns a PREVIEW. |
 | `draft_bid_strategy` | Destructive | Draft creating, changing or removing a portfolio bid strategy — returns a PREVIEW. |
 | `draft_bid_strategy_assignment` | Write | Draft moving campaigns onto a portfolio bid strategy — returns a PREVIEW. |
 | `draft_business_name_asset` | Write | Draft a business name asset for a campaign or the account — returns a PREVIEW. |
@@ -59,6 +60,8 @@ Google Ads reads, writes, and planning.
 | `draft_demand_gen_audience` | Write | Draft a reusable audience from custom segments and user lists — returns a PREVIEW. |
 | `draft_demographic_targeting` | Write | Draft demographic targeting (age/gender/parental status/income) — returns a PREVIEW. |
 | `draft_dismiss_recommendations` | Write | Dismiss Google Ads recommendations — returns a PREVIEW. |
+| `draft_end_experiment` | Write | Draft ending a running experiment, or promoting its treatment — returns a PREVIEW. |
+| `draft_experiment` | Write | Draft a custom experiment that tests a bidding change on part of a campaign's traffic — returns a PREVIEW. |
 | `draft_image_assets` | Write | Draft image assets from local files, public image URLs or uploads — returns a PREVIEW. |
 | `draft_keywords` | Write | Draft keyword additions — returns a PREVIEW, does NOT add keywords. |
 | `draft_label` | Destructive | Draft creating, changing or removing a Google Ads label — returns a PREVIEW. |
@@ -76,6 +79,7 @@ Google Ads reads, writes, and planning.
 | `draft_shared_budget` | Destructive | Draft creating, changing or removing a shared budget — returns a PREVIEW. |
 | `draft_shared_budget_assignment` | Write | Draft moving campaigns onto a shared budget, or back to budgets of their own — returns a PREVIEW. |
 | `draft_shopping_campaign` | Write | Draft a Standard Shopping campaign that advertises a Merchant Center feed — returns a PREVIEW. |
+| `draft_shopping_product_groups` | Write | Draft the product groups of a Standard Shopping ad group — returns a PREVIEW. |
 | `draft_sitelinks` | Write | Draft sitelink extensions for a campaign or the account — returns a PREVIEW. |
 | `draft_structured_snippets` | Write | Draft structured snippet assets for an ad group, a campaign or the account — returns a PREVIEW. |
 | `draft_update_conversion_action` | Write | Draft a partial UPDATE of an existing ConversionAction — returns PREVIEW. |
@@ -90,7 +94,7 @@ Google Ads reads, writes, and planning.
 | `get_audience_lists` | Read | The account's own audiences: remarketing and customer lists, custom segments, combined segments. |
 | `get_audience_performance` | Read | Get audience segment performance metrics. |
 | `get_audience_targeting` | Read | Audiences attached to one campaign or ad group, its exclusions, and the audience mode. |
-| `get_bid_adjustments` | Read | A campaign's bid adjustments for devices, locations and ad schedule windows. |
+| `get_bid_adjustments` | Read | A campaign's bid adjustments for devices, locations and ad schedule windows, or an ad group's for devices and demographics. |
 | `get_bid_strategies` | Read | The account's portfolio bid strategies with type, targets and the campaigns on each. |
 | `get_brand_list_brands` | Read | List the brands inside a brand list. |
 | `get_brand_list_campaigns` | Read | List which campaigns a brand list is attached to. |
@@ -101,6 +105,7 @@ Google Ads reads, writes, and planning.
 | `get_custom_conversion_goals` | Read | Read the custom conversion goals and the campaign goal configuration. |
 | `get_demographic_targeting` | Read | List demographic targeting criteria (age, gender, parental status, income). |
 | `get_detailed_asset_performance` | Read | Get top-performing asset combinations for Performance Max campaigns. |
+| `get_experiments` | Read | The account's Google Ads experiments: status, dates, arms and results so far. |
 | `get_gaql_reference` | Read | Return a quick reference for GAQL, the Google Ads Query Language. |
 | `get_keyword_bids` | Read | The keywords of one ad group or campaign with their maximum CPC bids. |
 | `get_keyword_performance` | Read | Get keyword metrics including quality scores and competitive data. |
@@ -115,6 +120,7 @@ Google Ads reads, writes, and planning.
 | `get_recommendations` | Read | Retrieve Google's auto-generated recommendations with estimated impact. |
 | `get_search_terms` | Read | Get search terms report — what users actually typed before clicking your ads. |
 | `get_shared_budgets` | Read | The account's shared budgets with their daily amount and the campaigns on each. |
+| `get_shopping_product_groups` | Read | The product groups of a Standard Shopping ad group, or of every ad group of a Shopping campaign. |
 | `get_shopping_product_performance` | Read | Spend, clicks, conversions, CPA and ROAS per product across Shopping and Performance Max. |
 | `link_asset_to_customer` | Write | Draft linking existing assets at account level — returns a PREVIEW. |
 | `list_accounts` | Read | List accessible Google Ads accounts. |

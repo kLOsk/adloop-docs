@@ -57,7 +57,7 @@ Reads: `list_accounts`, `get_campaign_performance` (with search impression share
 Writes (all previewed):
 
 - **Structure:** `draft_campaign`, `draft_shopping_campaign` (Standard Shopping for a linked Merchant Center feed), `draft_ad_group`, `update_campaign` (bidding, budget, locations, languages, location options, URL options, campaign-level broad match, networks, Maximize Clicks CPC ceiling, start and end date), `update_ad_group` (name, manual CPC bid).
-- **Bids:** `update_keyword_bids` (max CPC per keyword in manually bid campaigns), `draft_bid_adjustments` (bid more or less by device, targeted location or schedule window; refused where the bidding strategy ignores adjustments). Raises are capped by your bid limit, and a bid someone changed in Google Ads after the preview is not overwritten.
+- **Bids:** `update_keyword_bids` (max CPC per keyword in manually bid campaigns), `draft_bid_adjustments` (bid more or less by device, targeted location or schedule window; with `ad_group_id` by device and by age, gender, parental status and income on one ad group; refused where the bidding strategy ignores adjustments). Raises are capped by your bid limit, and a bid someone changed in Google Ads after the preview is not overwritten.
 - **Shared budgets and portfolio strategies:** `draft_shared_budget` (one daily amount for several campaigns; create, change, remove), `draft_shared_budget_assignment` (move campaigns onto it, or back to budgets of their own), `draft_bid_strategy` (Maximize conversions, Maximize conversion value or Maximize clicks for several campaigns toward one target), `draft_bid_strategy_assignment`. A change that reaches several running campaigns asks for a double confirmation.
 - **Labels:** `draft_label` (create, change, remove), `draft_label_assignment` (put a label on campaigns, ad groups, ads and keywords, or take it off).
 - **Ads:** `draft_responsive_search_ad`, `update_responsive_search_ad`.
@@ -67,7 +67,9 @@ Writes (all previewed):
 - **Asset scope and edits:** callouts and structured snippets go where the id points: an ad group (`ad_group_id`), a campaign (`campaign_id`), or the whole account with `scope="account"`, which reaches every campaign without assets of its own. Sitelinks and business logos (`draft_image_assets` with `field_types=["BUSINESS_LOGO"]`) go to a campaign or, with `scope="account"`, to the account. `draft_business_name_asset` sets the business name for a campaign or the account, and `link_asset_to_customer` links existing assets account-wide. `update_callout`, `update_sitelink` and `update_structured_snippet` change an asset in place, so it keeps its ID and history and changes everywhere it is linked. The apply checks the asset first and stops if someone edited it in Google Ads after the preview.
 - **Calls, schedules, promotions and prices:** `draft_call_asset` shows a phone number with the ads; the number needs its `country_code` and is checked against it. `add_ad_schedule` adds schedule windows to a campaign, in the account time zone. A campaign without a schedule serves at all hours, so its first windows switch off every other hour; that preview needs a double confirmation. `draft_promotion` and `draft_price_asset` take amounts in the account currency, which the preview names, and need a `language_code`; a promotion can also be limited to certain hours with `ad_schedule`. `update_call_asset` and `update_promotion` edit in place and keep every field you don't pass.
 - **Conversion actions:** `draft_create_conversion_action`, `draft_update_conversion_action`, `draft_remove_conversion_action`.
-- **Performance Max:** `draft_pmax_campaign` (budget, campaign, one asset group and its assets in one request, created paused), `draft_asset_group_assets` (add and remove text, image and YouTube assets in one change), `get_asset_group_signals` and `draft_asset_group_signals` (search themes, audience signal), `draft_pmax_product_exclusions` (exclude products by item id, brand or custom label).
+- **Performance Max:** `draft_pmax_campaign` (budget, campaign, one asset group and its assets in one request, created paused), `draft_asset_group` (a further asset group for an existing campaign, created paused), `draft_asset_group_assets` (add and remove text, image and YouTube assets in one change), `get_asset_group_signals` and `draft_asset_group_signals` (search themes, audience signal), `draft_pmax_product_exclusions` (exclude products by item id, brand or custom label).
+- **Shopping product groups:** `get_shopping_product_groups`, `draft_shopping_product_groups` (split a Shopping ad group by brand, item id, product type or custom label, each group with its own bid or excluded).
+- **Experiments:** `get_experiments`, `draft_experiment` (test a bidding change on part of a campaign's traffic), `draft_end_experiment` (end it or promote the treatment). See [Experiments](#experiments).
 - **Demand Gen:** `draft_campaign` with `channel_type="DEMAND_GEN"`, `draft_library_image_assets`, `draft_demand_gen_ad`, `draft_custom_segment`, `draft_lookalike_list`, `draft_demand_gen_audience`. See [Demand Gen](#demand-gen).
 - **Status:** `pause_entity`, `enable_entity`, `remove_entity` (campaigns, ad groups, ads, keywords, PMax asset groups).
 
@@ -88,6 +90,8 @@ The full list with parameters is in the [tool reference](/reference/tools#google
 
 **Standard Shopping.** `draft_shopping_campaign` builds a campaign that advertises a Merchant Center feed: budget, campaign (paused), a product ad group with its Shopping ad and one "All products" group, in one request that the dry run has Google validate. The Merchant Center account has to be linked to the Ads account; the draft checks it. Shopping takes no keywords and no language targeting (the feed's language applies). Bidding is manual CPC, Maximize clicks or target ROAS, and `product_bid` is always needed because Google sets it on the product group. Check `get_merchant_feed_health` before enabling: disapproved products do not serve.
 
+**Shopping product groups.** `get_shopping_product_groups` shows an ad group's product groups with their bids, exclusions and last 30 days. `draft_shopping_product_groups` takes the complete split on one dimension (brand, item id, product type or a custom label), each value with its own max CPC or excluded, plus what happens to everything else. Values you leave out go back into "everything else". While the dimension stays the same, only the groups that differ change and bids are updated in place, so the groups keep their history; a different dimension rebuilds the groups in one request. Raises are capped by your bid limit. Under Maximize clicks or target ROAS Google sets the bids, so only exclusions can change there. Product groups split on more than one level are shown but edited in the Google Ads interface.
+
 **Creating Performance Max.** `draft_pmax_campaign` builds budget, campaign (paused), one asset group and its assets in one request that the dry run has Google validate.
 
 - **Text:** 3 to 15 headlines (30 characters), 1 to 5 long headlines (90), 2 to 5 descriptions (90, one of at most 60) and a business name (25).
@@ -104,9 +108,20 @@ Performance Max serves on Search, Shopping, YouTube, Display, Discover, Gmail an
 - **Assets:** `draft_asset_group_assets` adds new headlines, long headlines, descriptions, images and YouTube videos and removes old ones in the same change. Replacing an asset that way never drops the group below Google's minimums (three headlines, one long headline, two descriptions with one of at most 60 characters). Images can be public URLs or [uploads](#uploading-images); they are sorted into landscape, square or portrait by their aspect ratio.
 - **Signals:** `draft_asset_group_signals` adds search themes or sets the group's audience signal. Signals steer Performance Max; they do not restrict where it serves.
 - **Product exclusions:** `draft_pmax_product_exclusions` takes the complete list of item ids, brands or custom label values to exclude from a retail asset group. Asset groups with nested product filters are left to the Google Ads interface.
+- **Another asset group:** `draft_asset_group` adds one to an existing campaign, for another product line, audience or landing page. It needs the same minimum assets as the first and is created paused. A campaign with brand guidelines (all newer ones) keeps its business name and logos on the campaign; an older one needs them in each asset group. In a campaign with a feed, `product_filter_dimension` and `product_filter_values` limit the group to some products, and it may run on the feed alone. Products that two asset groups advertise go to whichever Google picks.
 - **Status:** `pause_entity` and `enable_entity` take `asset_group`.
 
 **Product performance.** `get_shopping_product_performance` sums spend, clicks, conversions, CPA and ROAS per product across Shopping and Performance Max campaigns, and lists the products that spent without converting. Check those for price, stock and landing page before taking them out with `draft_pmax_product_exclusions` or a lower product bid. Which products the feed itself blocks comes from [`get_merchant_product_issues`](/integrations/merchant-center).
+
+## Experiments
+
+An experiment splits a Search or Display campaign's traffic between the campaign as it is and a copy with one change, so the change is measured on the same auctions instead of before and after. AdLoop tests bidding changes: another strategy, or another target CPA, target ROAS or CPC limit.
+
+- `draft_experiment` takes the campaign, a name, the change and `traffic_split` (the copy's share, 50 by default). Applying creates the experiment, sets up both sides, changes the copy's bidding and starts it; if a step fails, the experiment is removed again. A dry run has Google check the experiment itself; the steps after it build on it and are checked when it is applied.
+- `get_experiments` shows each side's clicks, cost, conversions, CPA, ROAS and conversion rate over the run and the copy's difference to the campaign. With fewer than 30 conversions per side the difference is usually noise; the Google Ads interface shows statistical significance.
+- `draft_end_experiment` ends it (the campaign gets all its traffic back as it was) or promotes the copy's bidding onto the campaign, which needs a double confirmation.
+
+Plan four weeks or more: Smart Bidding needs a learning period, and both sides share the campaign's budget. Ad variations and Performance Max experiments stay in the Google Ads interface.
 
 ## Demand Gen
 
@@ -141,7 +156,7 @@ The draft refuses what Google doesn't allow: custom segments on Search, combined
 
 ## Not covered yet
 
-Bid adjustments on ad groups and demographics, a second asset group for an existing Performance Max campaign, splitting Shopping product groups by brand or label, video campaigns and Demand Gen video ads, experiments, and applying Google's recommendations. Use the Google Ads interface for these; AdLoop can still report on the campaigns.
+Video campaigns and Demand Gen video ads, App campaigns, experiments other than bidding tests, Shopping product groups split on more than one level, and applying Google's recommendations. Use the Google Ads interface for these; AdLoop can still report on the campaigns.
 
 ## Operations and limits
 
