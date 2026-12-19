@@ -26,6 +26,10 @@ New to MCP, or comparing AdLoop with Google's own Google Ads MCP server? [Google
   </Tab>
 </Tabs>
 
+<Note>
+**Google asks for a passkey.** Since August 2026, Google requires a passkey whenever an app gets new access to Google Ads through the API: AdLoop Cloud, a self-hosted AdLoop, and other tools alike. Codes from an authenticator app or SMS do not count for this step. If you have no passkey yet, Google offers to create one in the sign-in dialog (or at g.co/passkeys). Google says a new passkey can take up to 7 days before it is accepted for this, so if connecting fails right after creating one, try again a few days later. Connections made before are not affected. See Google's [security requirements](https://developers.google.com/google-ads/api/docs/oauth/security-requirements).
+</Note>
+
 ## Behaviour worth knowing
 
 - **Money is in account currency.** The read tools compute `metrics.cost`, `metrics.cpa` and average CPC for you. Only `run_gaql` returns Google's raw `cost_micros` (divide by 1,000,000).
