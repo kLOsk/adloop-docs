@@ -86,6 +86,7 @@
           "cloud/api-keys",
           "cloud/clients",
           "cloud/reports-and-alerts",
+          "cloud/workspace-in-chat",
           "cloud/plans-and-limits"
         ]
       },

@@ -53,6 +53,7 @@ Google Ads reads, writes, and planning.
 | `draft_callouts` | Write | Draft callout assets for an ad group, a campaign or the account — returns a PREVIEW. |
 | `draft_campaign` | Write | Draft a full campaign structure — returns a PREVIEW, does NOT create anything. |
 | `draft_clear_custom_conversion_goal` | Write | Put a campaign back on the account-level goals — returns a PREVIEW. |
+| `draft_conversion_value_rule` | Write | Draft a conversion value rule (create, update, pause, enable, remove) — returns a PREVIEW. |
 | `draft_create_conversion_action` | Write | Draft a new Google Ads ConversionAction — returns a PREVIEW. |
 | `draft_custom_conversion_goal` | Write | Create a custom conversion goal — returns a PREVIEW. |
 | `draft_custom_segment` | Write | Draft a custom segment from URLs and search terms — returns a PREVIEW. |
@@ -63,6 +64,7 @@ Google Ads reads, writes, and planning.
 | `draft_dismiss_recommendations` | Write | Dismiss Google Ads recommendations — returns a PREVIEW. |
 | `draft_end_experiment` | Write | Draft ending a running experiment, or promoting its treatment — returns a PREVIEW. |
 | `draft_experiment` | Write | Draft a custom experiment that tests a bidding change on part of a campaign's traffic — returns a PREVIEW. |
+| `draft_feature_experiment` | Write | Draft an experiment that tests AI Max or broad match inside one Search campaign — returns a PREVIEW. |
 | `draft_image_assets` | Write | Draft image assets from local files, public image URLs or uploads — returns a PREVIEW. |
 | `draft_keywords` | Write | Draft keyword additions — returns a PREVIEW, does NOT add keywords. |
 | `draft_label` | Destructive | Draft creating, changing or removing a Google Ads label — returns a PREVIEW. |
@@ -104,6 +106,7 @@ Google Ads reads, writes, and planning.
 | `get_campaign_performance` | Read | Get campaign-level performance metrics for a date range. |
 | `get_campaign_settings` | Read | Read every setting that decides how far a Search campaign reaches, in one call. |
 | `get_change_history` | Read | List recent account changes: who changed what, when, and through which tool. |
+| `get_conversion_value_rules` | Read | The account's conversion value rules: what makes a conversion worth more or less. |
 | `get_custom_conversion_goals` | Read | Read the custom conversion goals and the campaign goal configuration. |
 | `get_demographic_targeting` | Read | List demographic targeting criteria (age, gender, parental status, income). |
 | `get_detailed_asset_performance` | Read | Get top-performing asset combinations for Performance Max campaigns. |

@@ -1,0 +1,30 @@
+---
+title: "Your workspace from chat"
+description: "Ask your AI about your plan, usage and team, trim its tools, and switch reports on, without opening the dashboard."
+---
+
+On AdLoop Cloud your AI can read the workspace it works in and change a few of its settings. Everything that grants access, costs money or loosens safety stays in the dashboard, and the AI answers those requests with the link.
+
+## Reading: `get_workspace`
+
+Ask "how many operations are left this month?", "which accounts are connected?", "who is in the team?" or "which tools does this app load?". `get_workspace` returns:
+
+- the plan, and the operations used today and this month against the limits
+- the connected platforms and accounts, and on the agency plan the clients
+- the members and their roles (email addresses only for the owner and admins)
+- API keys and connected AI apps with their toolsets, and which one the current chat uses
+- the weekly report and alerts of each profile, with their alert targets
+- the dashboard page for everything that is changed there
+
+It costs no operations and works before any platform is connected.
+
+## Changing: two previewed changes
+
+Both go through the usual preview and approval like any AdLoop change, and only the workspace owner and admins can apply them.
+
+- **`draft_connection_toolsets`** sets which [toolsets](/concepts/toolsets) this connected app loads ("only load Google Ads and Analytics"), or gives it the full catalog again. Tools outside the selection are refused from the next call; the app shows the shorter list once its AdLoop connection is reloaded (in Claude: reconnect it under Settings, Connectors). `get_workspace` and these two tools stay available whatever the selection, so a trimmed app can widen it again. An API key keeps the toolsets it was created with.
+- **`draft_report_settings`** switches a profile's [weekly report and alerts](/cloud/reports-and-alerts) on or off and sets its alert targets: highest cost per conversion, lowest ROAS, highest daily spend. Switching alerts off deletes the profile's alert history, and with report and alerts both off its stored snapshots are deleted too; those changes need a double confirmation.
+
+## Only in the dashboard
+
+Members and invitations, roles, API keys, billing and plan, safety settings, connecting or disconnecting platforms, and report recipients and branding. Your AI gives you the link to the right page instead of looking for a way around it.

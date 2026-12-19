@@ -44,6 +44,8 @@ Measured against the live tools/list: `ads:read,ga4` costs about 40% of `ads,ga4
 
 **Connected AI apps** (Claude, ChatGPT, Cursor and other apps that signed in without a key): under **Settings → API keys → Connected AI apps**, choose **Change** next to the app. The owner and admins of a workspace can change it at any time; it applies to that app only, and stays when the app renews its sign-in. An app connects with the full catalog, so set the choice after its first sign-in.
 
+A connected app can also change its own selection from chat with `draft_connection_toolsets`, previewed like any change, for the workspace owner and admins (see [Your workspace from chat](/cloud/workspace-in-chat)).
+
 Either way the server trims the advertised tool list and refuses calls outside the selection, with a clear message pointing back to the dashboard. The refusal applies from the next call. Most apps keep the tool list from when they connected, so the shorter list, and the context it saves, arrives once the app reloads AdLoop: in Claude, reconnect the connector; elsewhere, start a new session or reconnect. Keys and apps are unrestricted until you say otherwise.
 
 ## Self-hosted: environment variable

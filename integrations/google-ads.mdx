@@ -73,7 +73,8 @@ Writes (all previewed):
 - **Conversion actions:** `draft_create_conversion_action`, `draft_update_conversion_action`, `draft_remove_conversion_action`.
 - **Performance Max:** `draft_pmax_campaign` (budget, campaign, one asset group and its assets in one request, created paused), `draft_asset_group` (a further asset group for an existing campaign, created paused), `draft_asset_group_assets` (add and remove text, image and YouTube assets in one change), `get_asset_group_signals` and `draft_asset_group_signals` (search themes, audience signal), `draft_pmax_product_exclusions` (exclude products by item id, brand or custom label).
 - **Shopping product groups:** `get_shopping_product_groups`, `draft_shopping_product_groups` (split a Shopping ad group by brand, item id, product type or custom label, each group with its own bid or excluded).
-- **Experiments:** `get_experiments`, `draft_experiment` (test a bidding change on part of a campaign's traffic), `draft_end_experiment` (end it or promote the treatment). See [Experiments](#experiments).
+- **Experiments:** `get_experiments`, `draft_experiment` (test a bidding change on part of a campaign's traffic), `draft_feature_experiment` (test AI Max or broad match on half of a Search campaign), `draft_end_experiment` (end it or promote the treatment). See [Experiments](#experiments).
+- **Conversion value rules:** `get_conversion_value_rules`, `draft_conversion_value_rule`. See [Conversion value rules](#conversion-value-rules).
 - **Smart Bidding events:** `get_smart_bidding_events`, `draft_seasonality_adjustment` (a short event that will convert better or worse), `draft_data_exclusion` (days Smart Bidding should ignore). See [Seasonality adjustments and data exclusions](#seasonality-adjustments-and-data-exclusions).
 - **Demand Gen:** `draft_campaign` with `channel_type="DEMAND_GEN"`, `draft_library_image_assets`, `draft_demand_gen_ad`, `draft_custom_segment`, `draft_lookalike_list`, `draft_demand_gen_audience`. See [Demand Gen](#demand-gen).
 - **Status:** `pause_entity`, `enable_entity`, `remove_entity` (campaigns, ad groups, ads, keywords, PMax asset groups).
@@ -120,13 +121,22 @@ Performance Max serves on Search, Shopping, YouTube, Display, Discover, Gmail an
 
 ## Experiments
 
-An experiment splits a Search or Display campaign's traffic between the campaign as it is and a copy with one change, so the change is measured on the same auctions instead of before and after. AdLoop tests bidding changes: another strategy, or another target CPA, target ROAS or CPC limit.
+An experiment splits a campaign's traffic between the campaign as it is and a version with one change, so the change is measured on the same auctions instead of before and after. AdLoop tests bidding changes on Search and Display campaigns (another strategy, or another target CPA, target ROAS or CPC limit), and AI Max and broad match on Search campaigns.
 
 - `draft_experiment` takes the campaign, a name, the change and `traffic_split` (the copy's share, 50 by default). Applying creates the experiment, sets up both sides, changes the copy's bidding and starts it; if a step fails, the experiment is removed again. A dry run has Google check the experiment itself; the steps after it build on it and are checked when it is applied.
-- `get_experiments` shows each side's clicks, cost, conversions, CPA, ROAS and conversion rate over the run and the copy's difference to the campaign. With fewer than 30 conversions per side the difference is usually noise; the Google Ads interface shows statistical significance.
-- `draft_end_experiment` ends it (the campaign gets all its traffic back as it was) or promotes the copy's bidding onto the campaign, which needs a double confirmation.
+- `draft_feature_experiment` tests AI Max or broad match inside one Search campaign: Google splits its traffic 50/50 and turns the feature on for one half, with no copy. For AI Max you choose text customization (on by default) and final URL expansion (off by default). The campaign needs Smart Bidding and a budget of its own; a broad match test also needs display expansion off. The whole setup is one request, which the dry run checks completely.
+- `get_experiments` shows each side's clicks, cost, conversions, CPA, ROAS and conversion rate over the run and the treatment's difference to the control, with Google's p-values per metric under `significance` (below 0.05 the difference is unlikely to be chance). With fewer than 30 conversions per side the difference is usually noise.
+- `draft_end_experiment` ends it (the campaign gets all its traffic back as it was) or promotes the change onto the campaign for all its traffic, which needs a double confirmation.
 
-Plan four weeks or more: Smart Bidding needs a learning period, and both sides share the campaign's budget. Ad variations and Performance Max experiments stay in the Google Ads interface.
+Plan four weeks or more: Smart Bidding needs a learning period, and both sides share the campaign's budget. During an AI Max or broad match test, check the test half's search terms every week. Ad variations and Performance Max experiments stay in the Google Ads interface.
+
+## Conversion value rules
+
+A value rule makes conversions worth more or less when a condition holds: a location, a device or an audience ("a sale from Austria is worth 1.3 times as much"). Campaigns on target ROAS, Maximize conversion value and Performance Max then bid for the adjusted value; for every other campaign only the reported conversion value changes. Values change from now on; past conversions keep theirs.
+
+- `get_conversion_value_rules` lists the rules per scope in the order Google checks them (the first match wins), each as a sentence, and the campaigns whose bids they change.
+- `draft_conversion_value_rule` creates a rule for the whole account (`scope="account"`) or one campaign (`campaign_id`), with `multiply_by` (0.5 to 10) or `add_value` (account currency), and changes, pauses, enables or removes one by `rule_id`. A campaign with rules of its own ignores the account's. Google keeps all rules of a scope to the same one or two condition types.
+- Account-wide rules, factors of 2 or more and removals need a double confirmation. AdLoop manages Google's rule set for you, and the rule and its set change in one request.
 
 ## Seasonality adjustments and data exclusions
 
@@ -171,7 +181,7 @@ The draft refuses what Google doesn't allow: custom segments on Search, combined
 
 ## Not covered yet
 
-Video campaigns and Demand Gen video ads, App campaigns, experiments other than bidding tests, Shopping product groups split on more than one level, and applying Google's recommendations. Use the Google Ads interface for these; AdLoop can still report on the campaigns.
+Video campaigns and Demand Gen video ads, App campaigns, ad variation and Performance Max experiments, Shopping product groups split on more than one level, and applying Google's recommendations. Use the Google Ads interface for these; AdLoop can still report on the campaigns.
 
 ## Operations and limits
 
