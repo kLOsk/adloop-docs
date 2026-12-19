@@ -24,7 +24,7 @@ In those apps, only the click applies a change:
 
 ## Confirmation dialogs in apps without cards
 
-Apps that don't show cards but support confirmation dialogs (MCP elicitation) get a dialog instead: when the AI calls `confirm_and_apply` with `dry_run=false`, AdLoop itself asks you in the app's dialog what will change and whether to apply it. Changes that cannot be undone need an extra "cannot be undone" tick. The AI cannot answer the dialog for you; if you decline or close it, nothing changes and the preview stays pending.
+Apps that don't show cards but support confirmation dialogs (MCP elicitation) get a dialog instead: when the AI calls `confirm_and_apply` with `dry_run=false`, AdLoop itself asks you in the app's dialog what will change and whether to apply it. Changes that cannot be undone need an extra "cannot be undone" tick. The AI cannot answer the dialog for you; if you decline or close it, nothing changes and the preview stays pending. A dialog can be answered for an hour: an answer after that changes nothing either, and the AI can ask again with a new dialog.
 
 There is no dialog for dry runs, or for a plan that still needs its required dry run first. On AdLoop Cloud the dialog needs an app on the current MCP protocol (2026-07-28); apps on older protocol versions keep the chat flow there. Self-hosted, both work.
 
