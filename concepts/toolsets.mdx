@@ -22,7 +22,7 @@ Most MCP clients load **every tool schema into the model's context at the start 
 
 ### Narrowing Google Ads
 
-You can also pick part of Google Ads instead of the whole `ads` toolset (on AdLoop Cloud: tick Google Ads when creating a key and choose its scope):
+You can also pick part of Google Ads instead of the whole `ads` toolset (on AdLoop Cloud: tick Google Ads in the toolset choice and pick its scope):
 
 | Subset | Covers |
 |--------|--------|
@@ -38,9 +38,13 @@ You can also pick part of Google Ads instead of the whole `ads` toolset (on AdLo
 
 Measured against the live tools/list: `ads:read,ga4` costs about 40% of `ads,ga4`, and `ads:plan` alone about 5% of the full catalog. Toolsets are per **consumer**, not per install: one AdLoop setup can serve a trimmed Cursor and a full-catalog Claude Code side by side.
 
-## AdLoop Cloud: per API key
+## AdLoop Cloud: per API key or connected app
 
-Pick toolsets when creating a key under **Settings → API keys**. The server then trims that key's advertised tool list and refuses calls outside the selection, with a clear message pointing back to the dashboard. Existing keys are unrestricted until you say otherwise.
+**API keys:** pick toolsets when creating a key under **Settings → API keys**.
+
+**Connected AI apps** (Claude, ChatGPT, Cursor and other apps that signed in without a key): under **Settings → API keys → Connected AI apps**, choose **Change** next to the app. The owner and admins of a workspace can change it at any time; it applies to that app only, and stays when the app renews its sign-in. An app connects with the full catalog, so set the choice after its first sign-in.
+
+Either way the server trims the advertised tool list and refuses calls outside the selection, with a clear message pointing back to the dashboard. The refusal applies from the next call. Most apps keep the tool list from when they connected, so the shorter list, and the context it saves, arrives once the app reloads AdLoop: in Claude, reconnect the connector; elsewhere, start a new session or reconnect. Keys and apps are unrestricted until you say otherwise.
 
 ## Self-hosted: environment variable
 
