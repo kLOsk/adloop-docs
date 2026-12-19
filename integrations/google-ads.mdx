@@ -70,6 +70,7 @@ Writes (all previewed):
 - **Performance Max:** `draft_pmax_campaign` (budget, campaign, one asset group and its assets in one request, created paused), `draft_asset_group` (a further asset group for an existing campaign, created paused), `draft_asset_group_assets` (add and remove text, image and YouTube assets in one change), `get_asset_group_signals` and `draft_asset_group_signals` (search themes, audience signal), `draft_pmax_product_exclusions` (exclude products by item id, brand or custom label).
 - **Shopping product groups:** `get_shopping_product_groups`, `draft_shopping_product_groups` (split a Shopping ad group by brand, item id, product type or custom label, each group with its own bid or excluded).
 - **Experiments:** `get_experiments`, `draft_experiment` (test a bidding change on part of a campaign's traffic), `draft_end_experiment` (end it or promote the treatment). See [Experiments](#experiments).
+- **Smart Bidding events:** `get_smart_bidding_events`, `draft_seasonality_adjustment` (a short event that will convert better or worse), `draft_data_exclusion` (days Smart Bidding should ignore). See [Seasonality adjustments and data exclusions](#seasonality-adjustments-and-data-exclusions).
 - **Demand Gen:** `draft_campaign` with `channel_type="DEMAND_GEN"`, `draft_library_image_assets`, `draft_demand_gen_ad`, `draft_custom_segment`, `draft_lookalike_list`, `draft_demand_gen_audience`. See [Demand Gen](#demand-gen).
 - **Status:** `pause_entity`, `enable_entity`, `remove_entity` (campaigns, ad groups, ads, keywords, PMax asset groups).
 
@@ -122,6 +123,16 @@ An experiment splits a Search or Display campaign's traffic between the campaign
 - `draft_end_experiment` ends it (the campaign gets all its traffic back as it was) or promotes the copy's bidding onto the campaign, which needs a double confirmation.
 
 Plan four weeks or more: Smart Bidding needs a learning period, and both sides share the campaign's budget. Ad variations and Performance Max experiments stay in the Google Ads interface.
+
+## Seasonality adjustments and data exclusions
+
+Smart Bidding learns from recent conversion rates. A short sale that converts far better than usual, or days when conversion tracking was broken, would teach it the wrong thing. Google Ads has a setting for each.
+
+- `get_smart_bidding_events` lists both kinds with their period, what they cover, and whether they are upcoming, running or past.
+- `draft_seasonality_adjustment` tells Smart Bidding ahead of an event how much better or worse it will convert, for example +40% for a three-day sale. The period must lie in the future.
+- `draft_data_exclusion` tells Smart Bidding to ignore a past period, for example two days when the conversion tag was missing. Fix the tracking first and find the exact broken days.
+
+Both can be changed or removed later. They cover specific campaigns, whole channels (Search, Shopping, Display) or the whole account, for at most 14 days; Google recommends seven or fewer. Dates are in the account's time zone, and a date on its own means the whole day. Google applies them only to campaigns on Target CPA, Target ROAS, Maximize conversions or Maximize conversion value, so the preview names any campaign on another strategy and refuses a draft that covers none on Smart Bidding. A change of 50% or more, and anything that covers a whole channel or the whole account, needs a double confirmation.
 
 ## Demand Gen
 
