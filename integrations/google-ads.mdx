@@ -18,7 +18,9 @@ New to MCP, or comparing AdLoop with Google's own Google Ads MCP server? [Google
 
     Then pick the account. Accounts you reach directly appear in the list; picking a manager account (MCC) opens a second list with the accounts under it, and AdLoop reaches the chosen account through the manager. **I do not use Google Ads** leaves the Ads tools switched off. Agencies connect Google once under **Settings → Google** and pick an Ads account per client under **Settings → Clients** (see [Clients](/cloud/clients)).
 
-    **Disconnect Google account** revokes the grant at Google and deletes the stored token. Because all Google products share one grant, Analytics and the others disconnect with it.
+    The Google page then lists every Google product with what your AI may do there and which account it uses. For agencies it shows how many clients use each product. If you left out a permission, the page names it, and reconnecting adds it without losing your selection.
+
+    **Disconnect** at the top asks for your password and shows what it affects before anything happens. It revokes the grant at Google and deletes the stored token. Because all Google products share one grant, Analytics and the others disconnect with it. Running campaigns are not touched.
   </Tab>
   <Tab title="Self-hosted">
     Since September 2026 there is no developer token and no Manager Account requirement: Google Ads API access belongs to the Google Cloud project that owns your OAuth client. Enable the Google Ads API there and apply for an access level as described in [Google Cloud project setup](/self-hosting/google-cloud-project).

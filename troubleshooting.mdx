@@ -35,7 +35,7 @@ The key was created with a [toolset restriction](/concepts/toolsets) and the AI 
 
 ## New tools don't show up in claude.ai (Cloud)
 
-claude.ai lists a connector's tools once and caches them. After AdLoop adds tools (for example when you connect [Reddit Ads](/integrations/reddit-ads)), refresh the list under **Settings → Connectors → AdLoop**; Claude Code and Grok Build pick new tools up on their next start. There is no server-side push for this: the MCP endpoint is stateless, so clients only re-list when they reconnect.
+claude.ai lists a connector's tools once and caches them. Connecting another platform changes nothing in that list, because AdLoop offers the tools of every platform from the start (unless you limited the app to certain [toolsets](/concepts/toolsets)). The list only goes out of date when AdLoop itself gains new tools after you connected your app. Then refresh it under **Settings → Connectors → AdLoop**; Claude Code and Grok Build pick new tools up on their next start. There is no server-side push for this: the MCP endpoint is stateless, so clients only re-list when they reconnect.
 
 ## "This workspace is on the solo plan…" (Cloud)
 
