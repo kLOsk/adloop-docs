@@ -37,6 +37,19 @@ practitioner-to-practitioner, concrete claims, numbers only when measured.
 Never state tool counts in prose — they rot; the generated reference is
 the only place counts may appear, because it regenerates.
 
+## Look
+
+- `style.css` holds the start page and the example approval card. Our own
+  classes start with `al-`. Every colour has a light and a dark value.
+- `snippets/approval-card.mdx` is the example card, used on the start page
+  and in `concepts/safety-model.mdx`. Write amounts as `{"$1.20"}`: a bare
+  `$` starts a formula in Mintlify.
+- `images/icons/` holds the brand marks (Simple Icons, CC0). Files named
+  `mono-*` are black and turn white on dark.
+- `fonts/` holds Instrument Sans (SIL Open Font License 1.1), self-hosted so
+  that no visitor's IP address goes to a font service.
+- `logo/` is the mark plus the words as outlines, light and dark.
+
 ## Publishing
 
 Mintlify deploys on push once the GitHub repo is connected in the

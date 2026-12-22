@@ -1,41 +1,95 @@
 ---
 title: "AdLoop MCP server documentation"
+sidebarTitle: "Welcome"
+icon: "house"
 description: "Documentation for the AdLoop MCP server: Google Ads, Reddit Ads, Microsoft Advertising, LinkedIn Ads, Analytics, Tag Manager, and Search Console in your AI assistant, with previews before every change."
+mode: "custom"
 ---
 
-AdLoop connects your Google marketing stack, and optionally [Reddit Ads](/integrations/reddit-ads), [Microsoft Advertising](/integrations/microsoft-ads) and [LinkedIn Ads](/integrations/linkedin-ads), to the AI assistant you already use: Claude, ChatGPT, Cursor, or Gemini. Analyze campaigns, hunt wasted spend, build ads by chat. Every change is previewed and dry-run first; nothing goes live without your approval.
+import ApprovalCard from '/snippets/approval-card.mdx';
 
-Both editions run the same tools with the same safety model. The difference is who handles the plumbing.
+<div className="al-home">
+  <div className="al-hero">
+    <div>
+      <h1>Work on your ads from the AI app you already use</h1>
+      <p className="al-lead">AdLoop is an MCP server for Google Ads, Microsoft Advertising, Reddit Ads, LinkedIn Ads and Google Analytics. Ask Claude, ChatGPT or Cursor for a report, a cleanup or a whole campaign. You see every change as a preview first, and nothing goes live without your approval.</p>
+      <div className="al-actions">
+        <a className="al-button al-button-main" href="/quickstart/cloud">Start with AdLoop Cloud</a>
+        <a className="al-button" href="/quickstart/self-hosted">Run it yourself</a>
+      </div>
+    </div>
+    <div role="img" aria-label="Example: you ask your AI to block searches that waste money, and AdLoop shows an approval card with three negative keywords, a passed test run and the buttons Discard and Apply.">
+      <div className="al-ask">Which searches cost money last month without a single sale? Block them.</div>
+      <ApprovalCard />
+    </div>
+  </div>
 
-<CardGroup cols={2}>
-  <Card title="AdLoop Cloud" icon="cloud" href="/quickstart/cloud">
-    Connect your Google account in two clicks. No Google Cloud project, no API access application, no OAuth verification wait. EU-hosted, GDPR-first, with a free plan that needs no credit card.
-  </Card>
-  <Card title="Self-hosted (open source)" icon="terminal" href="/quickstart/self-hosted">
-    MIT-licensed MCP server on your own machine with your own Google Cloud project. The `adloop init` wizard walks you through setup in about five minutes.
-  </Card>
-</CardGroup>
+  <div className="al-section" style={{ paddingTop: 0 }}>
+    <div className="al-head"><h2>Two ways to run AdLoop</h2></div>
+    <div className="al-two">
+      <a className="al-box" href="/quickstart/cloud">
+        <h3>AdLoop Cloud</h3>
+        <p>We host it. Connect your Google account in two clicks: no Google Cloud project, no API access application, no OAuth verification wait. EU-hosted, with a free plan that needs no credit card.</p>
+        <span className="al-more">Cloud quickstart</span>
+      </a>
+      <a className="al-box" href="/quickstart/self-hosted">
+        <h3>Self-hosted, open source</h3>
+        <p>The MIT-licensed server on your own machine, with your own Google Cloud project. The <code>adloop init</code> wizard walks you through setup in about five minutes.</p>
+        <span className="al-more">Self-hosted quickstart</span>
+      </a>
+    </div>
+  </div>
 
-## What you can do
+  <div className="al-section">
+    <div className="al-head"><h2>Connect your AI app</h2><a className="al-more" href="/connect/overview">All apps and sign-in options</a></div>
+    <div className="al-marks">
+      <a className="al-mark" href="/connect/claude-ai"><img src="/images/icons/claude.svg" alt="" width="22" height="22" noZoom />claude.ai</a>
+      <a className="al-mark" href="/connect/chatgpt"><img src="/images/icons/mono-openai.svg" alt="" width="22" height="22" noZoom />ChatGPT</a>
+      <a className="al-mark" href="/connect/claude-code"><img src="/images/icons/claude.svg" alt="" width="22" height="22" noZoom />Claude Code</a>
+      <a className="al-mark" href="/connect/cursor"><img src="/images/icons/mono-cursor.svg" alt="" width="22" height="22" noZoom />Cursor</a>
+      <a className="al-mark" href="/connect/codex"><img src="/images/icons/mono-openai.svg" alt="" width="22" height="22" noZoom />OpenAI Codex</a>
+      <a className="al-mark" href="/connect/gemini"><img src="/images/icons/gemini.svg" alt="" width="22" height="22" noZoom />Gemini</a>
+      <a className="al-mark" href="/connect/mistral-vibe"><img src="/images/icons/mistral.svg" alt="" width="22" height="22" noZoom />Mistral Vibe</a>
+      <a className="al-mark" href="/connect/perplexity"><img src="/images/icons/perplexity.svg" alt="" width="22" height="22" noZoom />Perplexity</a>
+      <a className="al-mark" href="/connect/vscode"><img src="/images/icons/mono-copilot.svg" alt="" width="22" height="22" noZoom />VS Code</a>
+      <a className="al-mark" href="/connect/zed"><img src="/images/icons/zed.svg" alt="" width="22" height="22" noZoom />Zed</a>
+    </div>
+  </div>
 
-- **Analyze**: campaign performance, search terms, quality scores, PMax insights, cross-referenced Ads and GA4 data that answers "what's my real cost per signup?"
-- **Build**: complete campaigns by chat, on Google Ads, Reddit Ads and Microsoft Advertising. Keywords, ads, sitelinks, and budgets drafted as previews, created paused, enabled only by you.
-- **Clean up**: wasted spend hunts, negative keyword workflows, three-way tracking audits across your website code, GTM container, and GA4.
-- **Stay safe**: previews with plan IDs, dry-run by default, budget caps, an audit log, and read-only keys. See [the safety model](/concepts/safety-model).
+  <div className="al-section">
+    <div className="al-head"><h2>Platforms AdLoop works with</h2><a className="al-more" href="/reference/tools">Every tool, by platform</a></div>
+    <div className="al-marks">
+      <a className="al-mark" href="/integrations/google-ads"><img src="/images/icons/googleads.svg" alt="" width="22" height="22" noZoom />Google Ads</a>
+      <a className="al-mark" href="/integrations/microsoft-ads"><img src="/images/icons/microsoft.svg" alt="" width="22" height="22" noZoom />Microsoft Advertising</a>
+      <a className="al-mark" href="/integrations/reddit-ads"><img src="/images/icons/reddit.svg" alt="" width="22" height="22" noZoom />Reddit Ads</a>
+      <a className="al-mark" href="/integrations/linkedin-ads"><img src="/images/icons/linkedin.svg" alt="" width="22" height="22" noZoom />LinkedIn Ads</a>
+      <a className="al-mark" href="/integrations/google-analytics"><img src="/images/icons/ga4.svg" alt="" width="22" height="22" noZoom />Google Analytics</a>
+      <a className="al-mark" href="/integrations/tag-manager"><img src="/images/icons/gtm.svg" alt="" width="22" height="22" noZoom />Tag Manager</a>
+      <a className="al-mark" href="/integrations/search-console"><img src="/images/icons/gsc.svg" alt="" width="22" height="22" noZoom />Search Console</a>
+      <a className="al-mark" href="/integrations/merchant-center"><img src="/images/icons/merchant.svg" alt="" width="22" height="22" noZoom />Merchant Center</a>
+      <a className="al-mark" href="/integrations/pagespeed"><img src="/images/icons/pagespeed.svg" alt="" width="22" height="22" noZoom />PageSpeed</a>
+      <a className="al-mark" href="/integrations/tracking-audit"><Icon icon="crosshairs" size={20} color="#3b82f6" />Tracking audit</a>
+    </div>
+  </div>
 
-## Where to go next
+  <div className="al-section">
+    <div className="al-head"><h2>How a change goes live</h2><a className="al-more" href="/concepts/safety-model">The safety model</a></div>
+    <div className="al-three">
+      <div className="al-box"><span className="al-num">01</span><h3>You ask in your own words</h3><p>Your AI reads the numbers through AdLoop and drafts the change: a new ad, a budget, a list of negative keywords.</p></div>
+      <div className="al-box"><span className="al-num">02</span><h3>You see a preview</h3><p>What changes, where, and from which value to which. A test run checks it, on Google Ads with Google itself, without changing anything.</p></div>
+      <div className="al-box"><span className="al-num">03</span><h3>You approve it</h3><p>Only then is it applied. New campaigns and ads start paused, budgets stay under your cap, and the audit log keeps every change.</p></div>
+    </div>
+  </div>
 
-<CardGroup cols={2}>
-  <Card title="Connect your AI tool" icon="plug" href="/connect/overview">
-    Setup guides for Claude, ChatGPT, Gemini, Mistral Vibe, Perplexity, Cursor, Codex, VS Code and more.
-  </Card>
-  <Card title="Toolsets" icon="filter" href="/concepts/toolsets">
-    Expose only the tools you use and cut your AI's context cost by up to 88%.
-  </Card>
-  <Card title="Workflows" icon="list-check" href="/guides/workflows">
-    What happens behind common requests: performance reviews, wasted spend, tracking, new campaigns.
-  </Card>
-  <Card title="Skills and plugins" icon="puzzle-piece" href="/connect/skills-and-plugins">
-    The AdLoop skill and the plugins for Claude, ChatGPT, Codex, Gemini CLI and Cursor.
-  </Card>
-</CardGroup>
+  <div className="al-section">
+    <div className="al-head"><h2>Start with a real task</h2><a className="al-more" href="/guides/workflows">All workflows</a></div>
+    <div className="al-three">
+      <a className="al-box" href="/guides/performance-review"><h3>Performance review</h3><p>Where the money goes, what converts, and what to change first.</p></a>
+      <a className="al-box" href="/guides/negative-keywords"><h3>Cut wasted spend</h3><p>Find the searches that cost money without converting, and block them.</p></a>
+      <a className="al-box" href="/guides/new-search-campaign"><h3>New Search campaign</h3><p>From keyword research to paused ads that are ready for your check.</p></a>
+      <a className="al-box" href="/guides/conversion-tracking"><h3>Check conversion tracking</h3><p>Compare what Google Ads counts with what your website and Analytics record.</p></a>
+      <a className="al-box" href="/guides/conversions-dropped"><h3>Conversions dropped</h3><p>Work out whether the ads, the landing page or the tracking changed.</p></a>
+      <a className="al-box" href="/concepts/toolsets"><h3>Load fewer tools</h3><p>Expose only the tools you use and cut your AI's context cost by up to 88%.</p></a>
+    </div>
+  </div>
+</div>

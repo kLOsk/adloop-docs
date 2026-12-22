@@ -1,7 +1,10 @@
 ---
 title: "The safety model"
+icon: "shield-check"
 description: "The AI proposes. Only you apply."
 ---
+
+import ApprovalCard from '/snippets/approval-card.mdx';
 
 AdLoop's safety model exists because AI touching ad budgets is a reasonable thing to be nervous about. It is enforced **server-side**: even a client that ignores every instruction cannot skip it.
 
@@ -12,6 +15,10 @@ Every write tool (`draft_campaign`, `add_negative_keywords`, `pause_entity`, ...
 ## Approval cards: only your click applies
 
 In AI apps that support MCP Apps (Claude, ChatGPT, VS Code and others), the preview appears as an **AdLoop approval card** in the chat: what changes, any warnings, and **Test run**, **Apply** and **Discard** buttons. When you pause, enable or remove something in Google Ads, the card names it and the account next to the IDs, for example campaign “Brand DE” (1234567890) · Example GmbH (123-456-7890), so a wrong account stands out before you click. An ID that matches nothing in the account is refused before a card appears. Test run is the dry run below; Apply is enabled once it has passed.
+
+<div className="al-scope" role="img" aria-label="Example of an approval card: three negative keywords for one campaign, a passed test run, and the buttons Discard and Apply.">
+  <ApprovalCard />
+</div>
 
 The card shows the change in plain terms, not as raw API fields. Its title names the action, for example "Pause campaign". Google Ads campaigns and ad groups appear by name with the ID next to it, keywords and other lists as tables, amounts with their currency, and every setting that changes as before → after. A search ad is drawn as an ad, with its display URL, headlines and descriptions. Where the outcome is fixed, one line says what applying does: a new campaign starts paused, a negative keyword stops ads for matching searches, a removal cannot be undone. Fields the change leaves empty are named in one "Not set" line, and long lists fold behind "Show all", so nothing you approve is hidden.
 

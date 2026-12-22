@@ -12,96 +12,196 @@
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
   },
+  "appearance": {
+    "default": "system"
+  },
+  "background": {
+    "color": {
+      "light": "#ffffff",
+      "dark": "#09090b"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Instrument Sans",
+      "weight": 600,
+      "source": "/fonts/instrument-sans-600.woff2",
+      "format": "woff2"
+    },
+    "body": {
+      "family": "Instrument Sans",
+      "weight": 400,
+      "source": "/fonts/instrument-sans-400.woff2",
+      "format": "woff2"
+    }
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs"
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "claude",
+      "chatgpt",
+      "perplexity"
+    ]
+  },
   "navigation": {
-    "groups": [
+    "tabs": [
       {
-        "group": "Get started",
-        "pages": [
-          "index",
-          "quickstart/cloud",
-          "quickstart/with-an-agent",
-          "quickstart/self-hosted"
+        "tab": "Documentation",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "quickstart/cloud",
+              "quickstart/with-an-agent",
+              "quickstart/self-hosted"
+            ]
+          },
+          {
+            "group": "How it works",
+            "pages": [
+              "concepts/safety-model",
+              "concepts/toolsets",
+              "concepts/consent-and-data"
+            ]
+          },
+          {
+            "group": "AdLoop Cloud",
+            "pages": [
+              "cloud/api-keys",
+              "cloud/clients",
+              "cloud/reports-and-alerts",
+              "cloud/workspace-in-chat",
+              "cloud/plans-and-limits"
+            ]
+          },
+          {
+            "group": "Self-hosting",
+            "pages": [
+              "self-hosting/configuration",
+              "self-hosting/google-cloud-project"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "troubleshooting"
+            ]
+          }
         ]
       },
       {
-        "group": "Connect your AI",
-        "pages": [
-          "connect/overview",
-          "connect/skills-and-plugins",
-          "connect/claude-ai",
-          "connect/chatgpt",
-          "connect/mistral-vibe",
-          "connect/perplexity",
-          "connect/gemini",
-          "connect/claude-code",
-          "connect/cursor",
-          "connect/codex",
-          "connect/vscode",
-          "connect/devin-desktop",
-          "connect/zed",
-          "connect/more-clients"
+        "tab": "Connect your AI",
+        "icon": "plug",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "connect/overview",
+              "connect/skills-and-plugins"
+            ]
+          },
+          {
+            "group": "Chat apps",
+            "pages": [
+              "connect/claude-ai",
+              "connect/chatgpt",
+              "connect/mistral-vibe",
+              "connect/perplexity",
+              "connect/gemini"
+            ]
+          },
+          {
+            "group": "Coding agents and editors",
+            "pages": [
+              "connect/claude-code",
+              "connect/cursor",
+              "connect/codex",
+              "connect/vscode",
+              "connect/devin-desktop",
+              "connect/zed",
+              "connect/more-clients"
+            ]
+          }
         ]
       },
       {
-        "group": "Concepts",
-        "pages": [
-          "concepts/safety-model",
-          "concepts/toolsets",
-          "concepts/consent-and-data"
+        "tab": "Integrations",
+        "icon": "layer-group",
+        "groups": [
+          {
+            "group": "Ad platforms",
+            "pages": [
+              "integrations/google-ads",
+              "integrations/microsoft-ads",
+              "integrations/reddit-ads",
+              "integrations/linkedin-ads"
+            ]
+          },
+          {
+            "group": "Analytics and tracking",
+            "pages": [
+              "integrations/google-analytics",
+              "integrations/tag-manager",
+              "integrations/tracking-audit"
+            ]
+          },
+          {
+            "group": "Website and shop",
+            "pages": [
+              "integrations/search-console",
+              "integrations/merchant-center",
+              "integrations/pagespeed"
+            ]
+          }
         ]
       },
       {
-        "group": "Guides",
-        "pages": [
-          "guides/workflows",
-          "guides/performance-review",
-          "guides/negative-keywords",
-          "guides/conversions-dropped",
-          "guides/conversion-tracking",
-          "guides/new-search-campaign",
-          "guides/organic-traffic-drop",
-          "guides/reddit-ads-review",
-          "guides/linkedin-ads-review",
-          "guides/read-only-access"
+        "tab": "Guides",
+        "icon": "list-check",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "guides/workflows"
+            ]
+          },
+          {
+            "group": "Reviews",
+            "pages": [
+              "guides/performance-review",
+              "guides/reddit-ads-review",
+              "guides/linkedin-ads-review",
+              "guides/organic-traffic-drop"
+            ]
+          },
+          {
+            "group": "Fix and build",
+            "pages": [
+              "guides/negative-keywords",
+              "guides/conversion-tracking",
+              "guides/conversions-dropped",
+              "guides/new-search-campaign",
+              "guides/read-only-access"
+            ]
+          }
         ]
       },
       {
-        "group": "Integrations",
-        "pages": [
-          "integrations/google-ads",
-          "integrations/google-analytics",
-          "integrations/tag-manager",
-          "integrations/search-console",
-          "integrations/merchant-center",
-          "integrations/pagespeed",
-          "integrations/tracking-audit",
-          "integrations/reddit-ads",
-          "integrations/microsoft-ads",
-          "integrations/linkedin-ads"
-        ]
-      },
-      {
-        "group": "AdLoop Cloud",
-        "pages": [
-          "cloud/api-keys",
-          "cloud/clients",
-          "cloud/reports-and-alerts",
-          "cloud/workspace-in-chat",
-          "cloud/plans-and-limits"
-        ]
-      },
-      {
-        "group": "Self-hosting",
-        "pages": [
-          "self-hosting/configuration",
-          "self-hosting/google-cloud-project"
-        ]
-      },
-      {
-        "group": "Reference",
-        "pages": [
-          "reference/tools",
-          "troubleshooting"
+        "tab": "Tool reference",
+        "icon": "wrench",
+        "groups": [
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/tools"
+            ]
+          }
         ]
       }
     ]
