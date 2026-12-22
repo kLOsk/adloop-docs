@@ -1,9 +1,13 @@
 ---
-title: "Connect Cursor"
-sidebarTitle: "Cursor"
+title: "Connect Grok Build (formerly Cursor)"
+sidebarTitle: "Grok Build (Cursor)"
 icon: "/images/icons/mono-cursor.svg"
-description: "Add AdLoop to Cursor via mcp.json."
+description: "Add AdLoop to Grok Build, the editor that was called Cursor until November 2026."
 ---
+
+<Info>
+Cursor was renamed Grok Build on November 30, 2026. The settings files kept their old names, so these steps work in both versions.
+</Info>
 
 ## AdLoop Cloud
 
@@ -19,7 +23,7 @@ Add to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
 }
 ```
 
-Cursor then offers a login next to AdLoop in its MCP settings, which opens AdLoop's consent page. No key needed. Cursor receives the sign-in through an app link rather than a website, so the consent page asks you to confirm that destination before **Allow access** works.
+Then open **Customize → MCPs** (**Settings → MCP** in older versions) and sign in to AdLoop. Your browser opens AdLoop's consent page. No key needed. If the page asks where the connection goes, confirm that it is your editor; **Allow access** works after that.
 
 For access limited to reading or to single clients, add an API key from **Settings → API keys**:
 
@@ -53,12 +57,12 @@ For access limited to reading or to single clients, add an API key from **Settin
 The `env` block is optional; leave it out for the full catalog. See [Toolsets](/concepts/toolsets).
 
 <Tip>
-Cursor warns when many MCP tools are active at once. If you run several MCP servers, a restricted AdLoop key (or `ADLOOP_TOOLSETS`) keeps the tool list lean. Copy `.cursor/rules/adloop.mdc` from the [repository](https://github.com/kLOsk/adloop) into your project so Cursor knows the orchestration and safety patterns.
+Grok Build may warn when many MCP tools are active at once. If you run several MCP servers, a restricted AdLoop key (or `ADLOOP_TOOLSETS`) keeps the tool list lean. Copy `.cursor/rules/adloop.mdc` from the [repository](https://github.com/kLOsk/adloop) into your project so Grok Build knows the orchestration and safety patterns.
 </Tip>
 
 ## Verify
 
-Ask Cursor's agent to run the AdLoop health check. If something fails, see [Troubleshooting](/troubleshooting).
+Ask Grok Build's agent to run the AdLoop health check. If something fails, see [Troubleshooting](/troubleshooting).
 
 <Tip>
 **Your AI can read these docs too.** Add `https://docs.getadloop.com/mcp` as an additional MCP server and your assistant can search this documentation while it works: setup answers, troubleshooting, and tool guidance on demand.

@@ -10,7 +10,7 @@ There is nothing extra to connect. The audit uses your Google Analytics connecti
 
 ## How the code part works
 
-AdLoop never reads your files, on AdLoop Cloud or self-hosted. Your AI client (Claude Code, Cursor, …) searches your codebase itself for `gtag('event', …)` and `dataLayer.push({event: …})` calls, collects the event names, and passes that list to the tool. So the code comparison needs an AI client with access to the repository; in a chat without your code, your AI can still run the GA4, GTM and Ads checks.
+AdLoop never reads your files, on AdLoop Cloud or self-hosted. Your AI client (Claude Code, Grok Build, …) searches your codebase itself for `gtag('event', …)` and `dataLayer.push({event: …})` calls, collects the event names, and passes that list to the tool. So the code comparison needs an AI client with access to the repository; in a chat without your code, your AI can still run the GA4, GTM and Ads checks.
 
 ## The workflow
 

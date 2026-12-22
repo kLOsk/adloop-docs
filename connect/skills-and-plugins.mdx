@@ -15,7 +15,7 @@ The safety model does not depend on the skill. Previews, dry runs, budget caps a
 | Claude (claude.ai, Cowork, Claude Code) | Add **AdLoop Cloud** from Claude's plugin directory | The server connection, the AdLoop skill and the slash commands |
 | ChatGPT and Codex | Add **AdLoop Cloud** from the plugin directory ([ChatGPT guide](/connect/chatgpt)) | The server connection and the AdLoop skill |
 | Gemini CLI | `gemini extensions install https://github.com/kLOsk/adloop-plugins` | The server connection, the rules as context (`GEMINI.md`) and the slash commands |
-| Cursor | From source until the Marketplace listing is live: clone [adloop-plugins](https://github.com/kLOsk/adloop-plugins) into `~/.cursor/plugins/local/adloop` and restart Cursor | The server connection, the rules as a Cursor rule and the slash commands |
+| Grok Build (formerly Cursor) | From source until the Marketplace listing is live: clone [adloop-plugins](https://github.com/kLOsk/adloop-plugins) into `~/.cursor/plugins/local/adloop` and restart Grok Build | The server connection, the rules as a rule file and the slash commands |
 | Any other MCP client | Add `https://mcp.getadloop.com/mcp` ([more clients](/connect/more-clients)) | The server sends a short version of the rules with every connection |
 
 The plugins contain no executable code: no hooks, no local servers. Their only network connection is to `https://mcp.getadloop.com/mcp`. The directory entries for Claude and ChatGPT are updated by us; you don't reinstall anything when the rules change.
@@ -44,7 +44,7 @@ Detail the AI only needs for some tasks lives in reference files that it reads w
 
 ## Slash commands
 
-The plugins for Claude, Cursor and Gemini CLI add commands for tasks you run often. Type the command, then what it should cover, for example `/adloop:diagnose-tracking sign-ups since the relaunch`.
+The plugins for Claude, Grok Build and Gemini CLI add commands for tasks you run often. Type the command, then what it should cover, for example `/adloop:diagnose-tracking sign-ups since the relaunch`.
 
 | Command | What it does |
 |---------|--------------|
@@ -58,7 +58,7 @@ The plugins for Claude, Cursor and Gemini CLI add commands for tasks you run oft
 How they're named in each app:
 
 - **Claude**: with the plugin's name, `/adloop:analyze-performance`.
-- **Cursor and Gemini CLI**: `/analyze-performance` and so on.
+- **Grok Build and Gemini CLI**: `/analyze-performance` and so on.
 - **Claude Code, self-hosted**: `/adloop-analyze-performance` and so on, installed by `adloop install-rules`.
 
 ChatGPT and Codex have no slash commands for plugins; ask for the task in your own words, and the AdLoop skill covers the same steps. The [workflow guides](/guides/workflows) show what each task does.
@@ -77,7 +77,7 @@ The Cloud plugins point at AdLoop Cloud. If you run AdLoop yourself, install the
 
     `adloop update-rules` refreshes the rules after an upgrade, `adloop uninstall-rules` removes them and the commands. `--no-commands` installs the rules without the slash commands.
   </Tab>
-  <Tab title="Cursor">
+  <Tab title="Grok Build (Cursor)">
     Copy `.cursor/rules/adloop.mdc` from the [AdLoop repository](https://github.com/kLOsk/adloop) into your project's `.cursor/rules/` folder.
   </Tab>
   <Tab title="Other clients">
@@ -87,4 +87,4 @@ The Cloud plugins point at AdLoop Cloud. If you run AdLoop yourself, install the
 
 ## Where the rules come from
 
-The skill, the Cursor rule and the Gemini context are all generated from one open-source rules file in the [AdLoop repository](https://github.com/kLOsk/adloop), so every app gets the same guidance. The plugin manifests live in [kLOsk/adloop-plugins](https://github.com/kLOsk/adloop-plugins).
+The skill, the Grok Build rule and the Gemini context are all generated from one open-source rules file in the [AdLoop repository](https://github.com/kLOsk/adloop), so every app gets the same guidance. The plugin manifests live in [kLOsk/adloop-plugins](https://github.com/kLOsk/adloop-plugins).
