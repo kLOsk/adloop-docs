@@ -42,7 +42,7 @@
 .al-tile { display: inline-flex; width: 24px; height: 24px; border-radius: 6px; background: #09090b; align-items: center; justify-content: center; }
 .dark .al-tile { box-shadow: 0 0 0 1px #27272a; }
 .al-pill { border: 1px solid var(--al-line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
-.al-approval h3 { font-size: 18px; margin-top: 14px; }
+.al-title { font-size: 18px; line-height: 1.35; letter-spacing: -.01em; font-weight: 600; margin-top: 14px; }
 .al-target { color: var(--al-faint); }
 .al-rows { margin-top: 14px; border-radius: 10px; background: var(--al-soft); padding: 4px 14px; }
 .al-rows div { display: grid; grid-template-columns: 1fr auto 66px; gap: 14px; padding: 8px 0; }
@@ -55,7 +55,6 @@
 .al-card-buttons span:last-child { background: #3b82f6; border-color: #3b82f6; color: #fff; }
 
 .al-scope { max-width: 520px; margin: 28px 0; }
-.al-scope .al-approval h3 { margin: 14px 0 0; font-weight: 600; color: inherit; }
 
 .al-section { padding-top: 64px; }
 .al-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
