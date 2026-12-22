@@ -2,21 +2,16 @@
 title: "Connect claude.ai"
 sidebarTitle: "claude.ai"
 icon: "/images/icons/claude.svg"
-description: "Add AdLoop Cloud as a custom connector in claude.ai."
+description: "Connect AdLoop Cloud from Claude's connector directory."
 ---
 
 <Info>
-claude.ai connects to **AdLoop Cloud** only (remote connectors can't reach a server on your laptop). A connector you add is available in claude.ai, Claude Desktop and the Claude mobile apps. The Free plan allows one custom connector; on Team and Enterprise plans an Owner adds it for the organization (checked 2026-10-10). For the self-hosted edition, use [Claude Code](/connect/claude-code) or [Cursor](/connect/cursor).
+claude.ai connects to **AdLoop Cloud** only (remote connectors can't reach a server on your laptop). A connector you add is available in claude.ai, Claude Desktop and the Claude mobile apps. On Team and Enterprise plans an Owner adds it for the organization. For the self-hosted edition, use [Claude Code](/connect/claude-code) or [Cursor](/connect/cursor).
 </Info>
 
 <Steps>
-  <Step title="Open connector settings">
-    Free, Pro and Max: **Customize → Connectors → Add custom connector**. Team and Enterprise: **Organization settings → Connectors → Add → Custom → Web**.
-  </Step>
-  <Step title="Add the AdLoop endpoint">
-    ```
-    https://mcp.getadloop.com/mcp
-    ```
+  <Step title="Open AdLoop Cloud in the directory">
+    Open [AdLoop Cloud in Claude's connector directory](https://claude.ai/directory/connectors/adloop-cloud) and choose **Connect**. If the entry doesn't show for you, [add AdLoop by its address](#add-adloop-by-its-address) instead.
   </Step>
   <Step title="Authorize">
     claude.ai redirects you to AdLoop's consent page, where you sign in with your AdLoop Cloud account and approve the connection. No API key is pasted anywhere; the connector uses OAuth. No account yet? Create one on that page; you return to the approval step by itself. If no ad platform is connected yet, the setup wizard follows and then takes you back to Claude.
@@ -26,6 +21,21 @@ claude.ai connects to **AdLoop Cloud** only (remote connectors can't reach a ser
   </Step>
 </Steps>
 
+## Add AdLoop by its address
+
+You can also add AdLoop as a custom connector; it works the same way.
+
+1. Free, Pro and Max: open **Customize → Connectors → Add custom connector**. Team and Enterprise: **Organization settings → Connectors → Add → Custom → Web**.
+2. Paste the address and add it:
+
+```
+https://mcp.getadloop.com/mcp
+```
+
+3. Continue with **Authorize** above.
+
+Claude's Free plan allows one custom connector (checked 2026-10-10).
+
 ## After an AdLoop update
 
 claude.ai (and with it Claude Desktop and the mobile apps) remembers AdLoop's tool list from when you connected it. When AdLoop adds tools, they only show up after a refresh: open **Settings → Connectors → AdLoop** and refresh the connector. Until then Claude may say a tool "isn't exposed in this session". The same applies after you add a [toolset](/concepts/toolsets) or an integration such as [Reddit Ads](/integrations/reddit-ads).
@@ -34,7 +44,7 @@ Not sure whether yours is current? Ask: *"Run the AdLoop health check."* It list
 
 ## Notes
 
-- Connector access is workspace-wide for your tenant. Per-key restrictions (read-only, toolsets, client scoping) apply to API-key connections; the OAuth connector uses your tenant's full configuration.
+- The connector reaches your whole workspace. You can limit which [toolsets](/concepts/toolsets) it offers, including read-only Google Ads. Limiting access to single clients needs an [API key](/cloud/api-keys).
 - Every write still goes through the [preview and confirm flow](/concepts/safety-model), regardless of client.
 
 <Tip>

@@ -7,17 +7,19 @@ description: "Add AdLoop to Claude Code, Cloud or self-hosted."
 
 ## AdLoop Cloud
 
-Use your API key from **Settings → API keys** in the [dashboard](https://getadloop.com):
+Add the server:
+
+```bash
+claude mcp add --transport http adloop https://mcp.getadloop.com/mcp
+```
+
+Then run `/mcp` in Claude Code, pick AdLoop and choose **Authenticate**. Your browser opens AdLoop's consent page; choose **Allow access**. No key needed.
+
+On a server without a browser, or for access limited to reading or to single clients, use an API key from **Settings → API keys** in the [dashboard](https://getadloop.com) instead:
 
 ```bash
 claude mcp add --transport http adloop https://mcp.getadloop.com/mcp \
   --header "Authorization: Bearer alc_YOUR_KEY"
-```
-
-Or sign in with AdLoop instead of using a key: add the server without the header, then run `/mcp` in Claude Code, pick AdLoop and choose **Authenticate**. Your browser opens AdLoop's consent page.
-
-```bash
-claude mcp add --transport http adloop https://mcp.getadloop.com/mcp
 ```
 
 ## Self-hosted

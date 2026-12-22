@@ -13,7 +13,7 @@ https://mcp.getadloop.com/mcp
 
 Any AI app that can add a remote MCP server can use it. There are two ways to sign in:
 
-- **Sign in with AdLoop (OAuth).** The app opens AdLoop's consent page, you approve, done. Nothing to copy. The connection uses your whole workspace.
+- **Sign in with AdLoop (OAuth).** The app opens AdLoop's consent page, you approve, done. Nothing to copy. The connection reaches your whole workspace; you can limit its [toolsets](/concepts/toolsets) afterwards.
 - **API key.** You paste a key from **Settings → API keys** in the [dashboard](https://getadloop.com) into the app's config, sent as `Authorization: Bearer alc_…`. Keys can be [restricted](/cloud/api-keys): read-only, single clients, chosen toolsets.
 
 Every write goes through the same [preview and confirm flow](/concepts/safety-model), whichever app you use.
@@ -22,7 +22,7 @@ Every write goes through the same [preview and confirm flow](/concepts/safety-mo
 
 <CardGroup cols={2}>
   <Card title="claude.ai" icon="/images/icons/claude.svg" href="/connect/claude-ai">
-    Custom connector, also in Claude Desktop and mobile. OAuth.
+    In Claude's connector directory, also in Claude Desktop and mobile. OAuth.
   </Card>
   <Card title="ChatGPT" icon="/images/icons/mono-openai.svg" href="/connect/chatgpt">
     In ChatGPT's plugin directory. OAuth.
