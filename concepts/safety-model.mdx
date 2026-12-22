@@ -77,6 +77,8 @@ A read-only API key (Cloud) refuses every write tool at the server. It's the onl
 
 Every write operation, including dry runs, is logged: self-hosted to `~/.adloop/audit.log`, Cloud to the change log (Protokoll) in your dashboard, attributable per client for agencies.
 
+Each entry in the Cloud change log says what was done to which campaign, ad group or keyword, with the values before and after (for example "Daily budget €20 → €30"), who made the change and in which AI app. A dry run and the real change that followed it are one entry; open it to see both times. Failed, refused and test-only changes carry a label. Filter by client, platform, person or date, and take the result with you as a CSV file or a print view.
+
 ## Destructive operations
 
 `remove_entity` is irreversible and triggers double confirmation. Prefer `pause_entity` unless you explicitly want permanent removal.
