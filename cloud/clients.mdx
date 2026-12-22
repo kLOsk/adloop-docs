@@ -13,6 +13,30 @@ On the agency plan, each client is a **profile**: an Ads account + GA4 property 
 - **Per-client attribution**: usage and the change log are attributed to the client a call was for, so you can show any client exactly what changed in their account and when.
 - **Per-call account selection**: your own tenant-wide key (agency owner) can address any client account directly in chat; scoped keys stay locked to their clients.
 
+## The client list
+
+**Clients** in the dashboard shows for each client:
+
+- its accounts, with the account numbers
+- when your AI last used it
+- how many changes were applied in the last 30 days, with a link to that client's [change log](/concepts/safety-model#audit-log)
+- whether its [weekly report and alerts](/cloud/reports-and-alerts) are on, and whether an alert is open
+- how many API keys are limited to certain clients including this one
+
+From six clients on there is a search field. It finds a client by its name, or by the name or number of one of its accounts.
+
+If clients use a platform that is disconnected or needs a new sign-in, a notice at the top names the platform and how many clients are affected.
+
+## Delete a client
+
+Open the menu next to the client and choose **Delete**. Nothing changes in the ad accounts themselves. In AdLoop:
+
+- API keys that are for this client only are revoked. Keys that also cover other clients keep working for those.
+- Its reports, alerts and stored numbers are deleted, and shared report links stop working.
+- The change log stays, but its entries no longer name the client. Export the log first if you need it for them.
+
+AI apps connected to the whole workspace no longer know the client by name. As long as your connected login has access to the ad account, they can still open it by its number. To cut it off completely, remove your access in the ad platform.
+
 ## MCC support
 
 Connect your Manager Account once; client accounts under it are addressable without separate Google connections per client.
