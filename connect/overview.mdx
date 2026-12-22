@@ -14,7 +14,7 @@ https://mcp.getadloop.com/mcp
 Any AI app that can add a remote MCP server can use it. There are two ways to sign in:
 
 - **Sign in with AdLoop (OAuth).** The app opens AdLoop's consent page, you approve, done. Nothing to copy. The connection reaches your whole workspace; you can limit its [toolsets](/concepts/toolsets) afterwards.
-- **API key.** You paste a key from **Settings → API keys** in the [dashboard](https://getadloop.com) into the app's config, sent as `Authorization: Bearer alc_…`. Keys can be [restricted](/cloud/api-keys): read-only, single clients, chosen toolsets.
+- **API key.** You paste a key from the **Connect AI** page in the [dashboard](https://getadloop.com) into the app's config, sent as `Authorization: Bearer alc_…`. Keys can be [restricted](/cloud/api-keys): read-only, single clients, chosen toolsets.
 
 Every write goes through the same [preview and confirm flow](/concepts/safety-model), whichever app you use.
 
@@ -71,7 +71,7 @@ Every write goes through the same [preview and confirm flow](/concepts/safety-mo
 | Setup | Click through a consent page | Copy a key into a config file |
 | Scope | Whole workspace | Restrictable per key (read-only, clients, toolsets) |
 | Agencies | Name the client in your request | Bind the key to one client |
-| Revoke | Settings → API keys → Connected AI apps | Settings → API keys |
+| Revoke | Connect AI → Connected AI apps | Connect AI → API keys |
 
 Chat apps in the browser only offer OAuth. Coding agents offer both; an API key is handy when you want a read-only or client-scoped connection, or on a machine without a browser.
 

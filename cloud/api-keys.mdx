@@ -1,10 +1,10 @@
 ---
 title: "API keys"
 icon: "key"
-description: "Create, restrict, reveal, and revoke the keys your AI tools use."
+description: "Create, restrict, show, and revoke keys for scripts and limited access."
 ---
 
-Every AI tool you connect authenticates with an API key (`alc_...`) from **Settings → API keys**. Your first key is created automatically during onboarding.
+Most AI apps sign in with your AdLoop account and need no key. An API key (`alc_...`) is for your own scripts, for apps without a sign-in page, and for access with fewer rights. You create keys at the bottom of the **Connect AI** page in the [dashboard](https://getadloop.com), once an ad platform is connected.
 
 ## Creating a key
 
@@ -18,7 +18,7 @@ Restrictions combine freely: a read-only, `ga4`-only key scoped to one client is
 
 ## Key values
 
-The key value is shown once at creation and stored encrypted; **Reveal** shows it again later (keys from before this feature can't be revealed — rotate instead). Treat keys like passwords.
+A new key opens right after you create it, together with the setup steps for Claude Code, Grok Build, Codex, Gemini, VS Code and Zed. It is stored encrypted, and **Show** opens it again later. A key without **Show** is older than this feature: create a new one and revoke the old one. Treat keys like passwords.
 
 ## Revoking
 
@@ -26,4 +26,4 @@ The key value is shown once at creation and stored encrypted; **Reveal** shows i
 
 ## Narrowing access
 
-You can narrow a key's client set after creation ("Zugriff bearbeiten"), but never widen it: a credential must never gain access it didn't have when it was issued. Wider access takes a new key.
+You can narrow a key's client set after creation with **Edit access**, but never widen it: a credential must never gain access it didn't have when it was issued. Wider access takes a new key.
