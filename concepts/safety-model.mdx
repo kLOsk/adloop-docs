@@ -48,7 +48,7 @@ If the card or the dialog doesn't work in your app, the workspace owner can allo
 
 A failed dry run (`DRY_RUN_FAILED`) carries the platform's error and means the real apply would fail the same way. Applying for real requires an explicit `dry_run=false`, and two settings can restrict it further:
 
-- **`require_dry_run`**: all real applies are refused until you disable this (self-hosted: `config.yaml`; Cloud: dashboard safety settings)
+- **`require_dry_run`**: all real applies are refused until you disable this (self-hosted: `config.yaml`; Cloud: **Safety → Test runs only**). New Cloud workspaces start with it on. Allowing real changes takes an explicit confirmation, for the workspace or for a single client, and lands in the change log with the person who gave it
 - **Two-phase apply**: a plan must pass a dry run before it can be applied for real (always on for Cloud tenants). A failed dry run doesn't count, so a change the platform rejects can't be applied.
 
 ## Created paused
@@ -57,7 +57,7 @@ New campaigns and ads are always created **PAUSED**, on Google Ads and Reddit Ad
 
 ## Budget caps
 
-`max_daily_budget` caps every budget AdLoop can set. Drafts above the cap are rejected at draft time, before anything reaches the ad platform. Cloud additionally enforces [daily operation limits](/cloud/plans-and-limits) per workspace.
+`max_daily_budget` caps every budget AdLoop can set (Cloud: **Safety → Budget limit**). It applies to each budget on its own, not to all campaigns together, and budgets that are already higher stay as they are. Drafts above the cap are rejected at draft time, before anything reaches the ad platform. The number is compared in the ad account's own currency, without conversion. On the Agency plan a client can have its own limit. Cloud additionally enforces [daily operation limits](/cloud/plans-and-limits) per workspace.
 
 ## Bid caps
 
@@ -77,7 +77,7 @@ A read-only API key (Cloud) refuses every write tool at the server. It's the onl
 
 Every write operation, including dry runs, is logged: self-hosted to `~/.adloop/audit.log`, Cloud to the change log (Protokoll) in your dashboard, attributable per client for agencies.
 
-Each entry in the Cloud change log says what was done to which campaign, ad group or keyword, with the values before and after (for example "Daily budget €20 → €30"), who made the change and in which AI app. A dry run and the real change that followed it are one entry; open it to see both times. Failed, refused and test-only changes carry a label. Filter by client, platform, person or date, and take the result with you as a CSV file or a print view.
+Each entry in the Cloud change log says what was done to which campaign, ad group or keyword, with the values before and after (for example "Daily budget €20 → €30"), who made the change and in which AI app. A dry run and the real change that followed it are one entry; open it to see both times. Failed, refused and test-only changes carry a label. Changes to the safety rules are entries too: who allowed real changes or approval in chat, and every new budget limit. Filter by client, platform, person or date, and take the result with you as a CSV file or a print view.
 
 ## Destructive operations
 
