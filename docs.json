@@ -73,6 +73,7 @@
           {
             "group": "AdLoop Cloud",
             "pages": [
+              "cloud/signing-in",
               "cloud/api-keys",
               "cloud/clients",
               "cloud/reports-and-alerts",
