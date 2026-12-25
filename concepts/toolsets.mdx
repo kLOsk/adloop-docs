@@ -20,6 +20,7 @@ Most MCP clients load **every tool schema into the model's context at the start 
 | `reddit` | Reddit Ads reads, writes, and planning |
 | `microsoft_ads` | Microsoft Advertising (Bing) reads and campaign management |
 | `linkedin_ads` | LinkedIn Ads reads and analytics |
+| `meta_ads` | Meta Ads (Facebook and Instagram) reads and insights, self-hosted only for now |
 
 ### Narrowing Google Ads
 
@@ -57,4 +58,4 @@ Either way the server trims the advertised tool list and refuses calls outside t
 
 Set it in your MCP client's configuration (the `adloop init` wizard offers this and writes it into the snippets). Unset means the full catalog; unknown names fail at startup listing the valid ones.
 
-Without the variable, a platform you haven't set up stays out of the list: with no Reddit app in the config, the Reddit Ads tools are hidden (the same goes for Microsoft Advertising and LinkedIn Ads) and `health_check` names the setup step under `hidden_toolsets`. Set the platform up and restart the server to get its tools, or name it in `ADLOOP_TOOLSETS` to show them anyway. Google's toolsets are always listed, since Google can sign in through Application Default Credentials with nothing in the config.
+Without the variable, a platform you haven't set up stays out of the list: with no Reddit app in the config, the Reddit Ads tools are hidden (the same goes for Microsoft Advertising, LinkedIn Ads and Meta Ads) and `health_check` names the setup step under `hidden_toolsets`. Set the platform up and restart the server to get its tools, or name it in `ADLOOP_TOOLSETS` to show them anyway. Google's toolsets are always listed, since Google can sign in through Application Default Credentials with nothing in the config.

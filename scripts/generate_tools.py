@@ -25,10 +25,16 @@ LABELS = {
     "reddit": "Reddit Ads",
     "microsoft_ads": "Microsoft Advertising",
     "linkedin_ads": "LinkedIn Ads",
+    "meta_ads": "Meta Ads",
 }
 
 # Toolsets that only one edition offers, said under their heading.
-EDITION_NOTES: dict[str, str] = {}
+EDITION_NOTES: dict[str, str] = {
+    "meta_ads": (
+        "Self-hosted only for now, read-only: run `adloop meta-login` to store an access token with the "
+        "`ads_read` permission. The [README](https://github.com/kLOsk/adloop#meta-ads-tools) has the steps."
+    ),
+}
 
 HEADER = """---
 title: "Tool reference"

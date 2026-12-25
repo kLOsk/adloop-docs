@@ -364,3 +364,18 @@ LinkedIn Ads reads and analytics.
 | `update_linkedin_campaign` | Write | Draft a new daily budget, total budget, bid or end date for a LinkedIn campaign (preview only). |
 | `update_linkedin_campaign_group` | Write | Draft a new total budget or end date for a LinkedIn campaign group (preview only). |
 | `update_linkedin_lead_form` | Write | Draft changes to a LinkedIn lead form's texts and links, or archive it (preview only). |
+
+
+## Meta Ads (`meta_ads`)
+
+Meta Ads (Facebook and Instagram) reads and insights.
+
+Self-hosted only for now, read-only: run `adloop meta-login` to store an access token with the `ads_read` permission. The [README](https://github.com/kLOsk/adloop#meta-ads-tools) has the steps.
+
+| Tool | Type | What it does |
+|------|------|--------------|
+| `get_meta_ad_sets` | Read | List Meta ad sets with optimization goal, conversion event, budget, bid, dates, attribution setting, learning stage and who they target, in words. |
+| `get_meta_ads` | Read | List Meta ads with status, delivery status, review feedback and issues, and their texts and links on request. |
+| `get_meta_campaigns` | Read | List Meta campaigns with objective, status, delivery status, budget, bid strategy, dates and issues. |
+| `get_meta_performance` | Read | Meta Ads results per account, campaign, ad set or ad: spend, impressions, reach, frequency, link clicks, CPM, results and cost per result, purchases, purchase value and ROAS, leads and cost per lead. |
+| `list_meta_ad_accounts` | Read | List the Meta (Facebook and Instagram) ad accounts the access token reaches. |
