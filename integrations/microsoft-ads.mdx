@@ -74,6 +74,11 @@ The rules mirror Google Ads:
 
 On AdLoop Cloud, Microsoft Advertising calls count toward the same operations limits as Google Ads and Reddit Ads calls (all ad platforms together); Analytics, Tag Manager, Search Console and Merchant Center stay unmetered. Microsoft never touches the shared Google quota.
 
+### Large accounts
+
+- **Reports** cover every row in their totals and insights, and list the 5,000 rows with the most spend. `total_rows` is the full count. For the others, ask for one campaign or a shorter date range.
+- **Keywords and ads** can only be read one ad group at a time. The list starts with active campaigns and stops at about 2,000 entries or after 60 seconds; `not_read` names the campaigns that are left, and your AI can ask for them one by one.
+
 ## What AdLoop stores
 
 On AdLoop Cloud: an encrypted refresh token (Microsoft replaces it on every renewal; only the current one is kept), the name, email address and ids of the Microsoft account that signed in, the granted permission, and the selected ad account with its customer id, number, name, currency and time zone. Campaign and performance data pass through and are never stored. See the [privacy policy](https://getadloop.com/privacy) for the full description.
