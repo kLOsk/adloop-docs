@@ -350,6 +350,7 @@ LinkedIn Ads reads and analytics.
 | `draft_linkedin_lead_form` | Write | Draft a new LinkedIn lead form (preview only). |
 | `enable_linkedin_entity` | Write | Draft enabling a paused LinkedIn campaign group, campaign or ad, or launching a draft (preview only). |
 | `estimate_linkedin_audience` | Read | Size a LinkedIn audience and get LinkedIn's bid and budget guidance before launching or changing a campaign. Creates nothing. |
+| `get_linkedin_audiences` | Read | List a LinkedIn ad account's own audiences (uploaded lists, website and ad retargeting, predictive ones) with member count, status, and the campaigns that include or exclude each. |
 | `get_linkedin_campaign_groups` | Read | List LinkedIn campaign groups with status, objective, budget, schedule and serving status. |
 | `get_linkedin_campaigns` | Read | List LinkedIn campaigns with type, objective, cost type, budgets, bid, schedule and serving status. |
 | `get_linkedin_conversion_setup` | Read | Is LinkedIn conversion tracking working? The Insight Tag and the sites it was last seen on, every conversion (method, URL rule, attribution windows, value, last recorded, attached campaigns, conversions credited in the window) and the spending campaigns with no conversion attached. |
@@ -374,8 +375,14 @@ Self-hosted only for now, read-only: run `adloop meta-login` to store an access 
 
 | Tool | Type | What it does |
 |------|------|--------------|
+| `estimate_meta_audience` | Read | How many people a Meta targeting reaches, before an ad set exists or for one that does. Creates nothing. |
 | `get_meta_ad_sets` | Read | List Meta ad sets with optimization goal, conversion event, budget, bid, dates, attribution setting, learning stage and who they target, in words. |
 | `get_meta_ads` | Read | List Meta ads with status, delivery status, review feedback and issues, and their texts and links on request. |
+| `get_meta_audiences` | Read | List a Meta ad account's custom, lookalike and saved audiences with size, whether ads can use them, what a lookalike is based on, and the ad sets that include or exclude each. |
 | `get_meta_campaigns` | Read | List Meta campaigns with objective, status, delivery status, budget, bid strategy, dates and issues. |
+| `get_meta_change_history` | Read | Who changed what in a Meta ad account, and when: budgets, bids, targeting, statuses, ads, with old and new value, the person and the tool. |
+| `get_meta_conversion_setup` | Read | Is Meta conversion tracking working? The pixels with the last event Meta received, custom conversions with their rule, the events ad sets optimize for, and the website events credited to the ads in the last 30 days. |
 | `get_meta_performance` | Read | Meta Ads results per account, campaign, ad set or ad: spend, impressions, reach, frequency, link clicks, CPM, results and cost per result, purchases, purchase value and ROAS, leads and cost per lead. |
+| `get_meta_recommendations` | Read | Meta's own recommendations for an ad account and its opportunity score, with what each one applies to. |
 | `list_meta_ad_accounts` | Read | List the Meta (Facebook and Instagram) ad accounts the access token reaches. |
+| `search_meta_targeting` | Read | Find Meta targeting values by name: interests, behaviors, job titles, employers, industries, places and languages, with the ids estimate_meta_audience takes. |
